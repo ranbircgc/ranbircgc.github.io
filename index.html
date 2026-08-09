@@ -267,7 +267,7 @@
           <div class="role-line">B.Tech Artificial Intelligence &amp; Machine Learning · Class of 2027</div>
           <p class="hero-desc">I build practical AI-powered software — an LLM chatbot trained for empathetic conversation, a multimodal assistant that responds to voice and hand gestures, and the full-stack apps that hold them together. Based in Panchkula, Haryana, India.</p>
           <div class="hero-links">
-            <a class="btn btn-primary" href="mailto:ranbirkalia@gmail.com">Email me</a>
+            <a class="btn btn-primary email-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=ranbirkalia@gmail.com" target="_blank" rel="noopener" data-email="ranbirkalia@gmail.com">Email me</a>
             <a class="btn btn-ghost" href="https://github.com/ranbircgc" target="_blank" rel="noopener">GitHub ↗</a>
             <a class="btn btn-ghost" href="https://linkedin.com/in/ranbir-kalia-27184b219" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
@@ -524,7 +524,7 @@
         <h2 class="sec-title">Let's talk <span class="comment"># open to entry-level AI Engineer / GenAI roles</span></h2>
         <p class="hero-desc" style="margin-top:6px;">If you're hiring for prompt engineering, LLM integration, or full-stack AI work, I'd like to hear from you.</p>
         <div class="contact-grid">
-          <a class="contact-card" href="mailto:ranbirkalia@gmail.com">
+          <a class="contact-card email-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=ranbirkalia@gmail.com" target="_blank" rel="noopener" data-email="ranbirkalia@gmail.com">
             <div class="k">Email</div><div class="v">ranbirkalia@gmail.com</div>
           </a>
           <a class="contact-card" href="tel:+917657855605">
@@ -574,6 +574,29 @@
       }
     }
     type();
+  })();
+
+  // Email links: open Gmail compose + copy address to clipboard as backup
+  (function(){
+    var emailLinks = document.querySelectorAll('.email-link');
+    emailLinks.forEach(function(link){
+      link.addEventListener('click', function(){
+        var email = link.getAttribute('data-email');
+        if(navigator.clipboard && email){
+          navigator.clipboard.writeText(email).then(function(){
+            var toast = document.createElement('div');
+            toast.textContent = 'Copied ' + email;
+            toast.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111A2E;color:#6EE7C0;font-family:JetBrains Mono, monospace;font-size:12.5px;padding:10px 16px;border:1px solid #233053;border-radius:3px;z-index:999;opacity:0;transition:opacity .2s ease;';
+            document.body.appendChild(toast);
+            requestAnimationFrame(function(){ toast.style.opacity = '1'; });
+            setTimeout(function(){
+              toast.style.opacity = '0';
+              setTimeout(function(){ toast.remove(); }, 250);
+            }, 2200);
+          }).catch(function(){});
+        }
+      });
+    });
   })();
 
   // Active nav link tracking + smooth scroll on click
