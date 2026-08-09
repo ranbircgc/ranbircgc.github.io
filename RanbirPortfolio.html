@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ranbir Kalia — AI/ML Engineer in the making</title>
+<meta name="description" content="Portfolio of Ranbir Kalia, B.Tech AI & ML student building LLM-powered applications, multimodal assistants and gesture interfaces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1220;
+    --surface:#111A2E;
+    --surface-2:#0E1526;
+    --text:#E8E5DC;
+    --text-dim:#8B93A9;
+    --text-faint:#5B6478;
+    --accent:#FFB454;
+    --accent-2:#6EE7C0;
+    --rule:#233053;
+    --rule-soft:#1A2540;
+    --radius:3px;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* background grid texture */
+  .bg-grid{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--rule-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 20%, transparent 75%);
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,18,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:16px;padding-bottom:16px;
+    flex-wrap:wrap;gap:12px;
+  }
+  .logo{
+    font-family:var(--mono);font-size:15px;font-weight:600;color:var(--text);
+    letter-spacing:0.02em;
+  }
+  .logo span{color:var(--accent);}
+  .nav-links{display:flex;gap:28px;font-family:var(--mono);font-size:13px;color:var(--text-dim);}
+  .nav-links a{transition:color .15s ease, transform .15s ease;display:inline-block;}
+  .nav-links a:hover{color:var(--accent);transform:translateY(-1px);}
+  .nav-links a.active{color:var(--accent-2);}
+  .nav-links .idx{color:var(--text-faint);margin-right:6px;}
+
+  /* ---------- Cell shell ---------- */
+  .cell{
+    position:relative;z-index:1;
+    max-width:920px;margin:0 auto;
+    padding:56px 24px;
+  }
+  .cell-marker{
+    font-family:var(--mono);font-size:12px;color:var(--text-faint);
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+    text-transform:none;
+  }
+  .cell-marker .in{color:var(--accent-2);}
+  .cell-marker::after{content:'';flex:1;height:1px;background:var(--rule-soft);}
+  .cell-body{
+    border-left:2px solid var(--rule);
+    padding-left:24px;
+  }
+  @media (max-width:640px){
+    .cell-body{padding-left:16px;}
+  }
+
+  section{border-bottom:1px solid var(--rule-soft);}
+  section:last-of-type{border-bottom:none;}
+  section[id]{scroll-margin-top:76px;}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:48px;padding-bottom:80px;border-bottom:1px solid var(--rule-soft);}
+  .hero .cell-body{border-left:2px solid var(--accent);}
+  .term-line{font-family:var(--mono);font-size:14px;color:var(--text-dim);margin-bottom:8px;}
+  .term-line .prompt{color:var(--accent-2);}
+  .term-out{margin-top:22px;}
+  h1.name{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:clamp(34px, 6vw, 58px);
+    line-height:1.05;
+    color:var(--text);
+    letter-spacing:-0.01em;
+  }
+  h1.name .cursor{
+    display:inline-block;width:0.5ch;background:var(--accent);
+    animation:blink 1s step-start infinite;
+    margin-left:4px;height:0.85em;transform:translateY(0.1em);
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .role-line{
+    font-family:var(--mono);font-size:15px;color:var(--accent);margin-top:14px;
+  }
+  .hero-desc{
+    max-width:620px;margin-top:20px;font-size:16.5px;color:var(--text-dim);
+  }
+  .hero-links{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:13px;padding:11px 18px;border-radius:var(--radius);
+    border:1px solid var(--rule);transition:all .15s ease;
+  }
+  .btn-primary{background:var(--accent);color:#1A1305;border-color:var(--accent);font-weight:600;}
+  .btn-primary:hover{background:#ffc576;}
+  .btn-ghost{color:var(--text);}
+  .btn-ghost:hover{border-color:var(--accent-2);color:var(--accent-2);}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule-soft);margin-top:56px;border:1px solid var(--rule-soft);}
+  .stat{background:var(--surface-2);padding:22px 20px;}
+  .stat .num{font-family:var(--mono);font-size:30px;font-weight:700;color:var(--accent-2);}
+  .stat .lbl{font-family:var(--mono);font-size:11.5px;color:var(--text-faint);margin-top:6px;text-transform:uppercase;letter-spacing:0.04em;}
+  @media (max-width:640px){.stats{grid-template-columns:1fr;}}
+
+  /* ---------- Section headings ---------- */
+  h2.sec-title{
+    font-family:var(--mono);font-size:22px;font-weight:600;color:var(--text);margin-bottom:18px;
+  }
+  h2.sec-title .comment{color:var(--text-faint);font-weight:400;}
+
+  /* ---------- About ---------- */
+  .about-text p{color:var(--text-dim);font-size:16px;max-width:680px;margin-bottom:14px;}
+  .about-text strong{color:var(--text);font-weight:600;}
+  .lang-row{margin-top:20px;font-family:var(--mono);font-size:13px;color:var(--text-faint);}
+  .lang-row span{color:var(--accent-2);}
+
+  /* ---------- Skills ---------- */
+  .skills-obj{font-family:var(--mono);font-size:13px;color:var(--text-faint);margin-bottom:4px;}
+  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px;}
+  @media (max-width:640px){.skill-groups{grid-template-columns:1fr;}}
+  .skill-card{background:var(--surface);border:1px solid var(--rule-soft);border-radius:var(--radius);padding:18px 20px;}
+  .skill-card .key{font-family:var(--mono);font-size:12px;color:var(--accent-2);margin-bottom:10px;letter-spacing:0.02em;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--mono);font-size:12px;color:var(--text-dim);
+    background:var(--surface-2);border:1px solid var(--rule);
+    padding:5px 10px;border-radius:var(--radius);
+  }
+
+  /* ---------- Projects ---------- */
+  .proj-list-hdr{font-family:var(--mono);font-size:13px;color:var(--text-faint);margin-bottom:18px;}
+  .proj-grid{display:flex;flex-direction:column;gap:14px;}
+  .proj-card{
+    background:var(--surface);border:1px solid var(--rule-soft);border-radius:var(--radius);
+    padding:24px 26px;transition:border-color .15s ease, transform .15s ease;
+  }
+  .proj-card:hover{border-color:var(--accent-2);transform:translateX(3px);}
+  .proj-top{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .proj-name{font-family:var(--mono);font-size:17px;color:var(--text);font-weight:600;}
+  .proj-name .ext{color:var(--text-faint);font-weight:400;}
+  .proj-role{font-family:var(--mono);font-size:12px;color:var(--accent);}
+  .proj-desc{color:var(--text-dim);font-size:15px;margin-top:10px;max-width:680px;}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+
+  /* ---------- Certifications ---------- */
+  .cert-list{display:flex;flex-direction:column;}
+  .cert-row{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:16px 0;border-bottom:1px solid var(--rule-soft);flex-wrap:wrap;
+  }
+  .cert-row:last-child{border-bottom:none;}
+  .cert-name{font-size:15.5px;color:var(--text);}
+  .cert-issuer{font-family:var(--mono);font-size:12px;color:var(--text-faint);margin-top:3px;}
+  .cert-date{font-family:var(--mono);font-size:12.5px;color:var(--accent-2);white-space:nowrap;}
+
+  /* ---------- Leadership + Education ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media (max-width:720px){.two-col{grid-template-columns:1fr;}}
+  .sub-hdr{font-family:var(--mono);font-size:13px;color:var(--accent-2);margin-bottom:16px;letter-spacing:0.02em;}
+  .timeline-item{padding-left:18px;border-left:2px solid var(--rule);margin-bottom:20px;position:relative;}
+  .timeline-item::before{
+    content:'';position:absolute;left:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--accent);
+  }
+  .timeline-item .role{color:var(--text);font-weight:600;font-size:15px;}
+  .timeline-item .org{font-family:var(--mono);font-size:12.5px;color:var(--text-faint);margin-top:2px;}
+  .timeline-item .yrs{font-family:var(--mono);font-size:11.5px;color:var(--text-faint);margin-top:2px;}
+
+  .edu-item{margin-bottom:20px;}
+  .edu-item .degree{color:var(--text);font-weight:600;font-size:15px;}
+  .edu-item .school{font-family:var(--mono);font-size:12.5px;color:var(--text-faint);margin-top:3px;}
+  .edu-item .meta{font-family:var(--mono);font-size:12px;color:var(--accent-2);margin-top:3px;}
+
+  /* ---------- Contact / Footer ---------- */
+  .contact-cell{padding-bottom:80px;}
+  .contact-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;}
+  .contact-card{
+    flex:1;min-width:220px;background:var(--surface);border:1px solid var(--rule-soft);
+    border-radius:var(--radius);padding:18px 20px;transition:border-color .15s ease;
+  }
+  .contact-card:hover{border-color:var(--accent);}
+  .contact-card .k{font-family:var(--mono);font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.05em;}
+  .contact-card .v{font-size:15px;color:var(--text);margin-top:6px;word-break:break-word;}
+
+  footer{
+    border-top:1px solid var(--rule);
+    padding:26px 24px;
+    font-family:var(--mono);font-size:12px;color:var(--text-faint);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+  footer .wrap{display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:8px;}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">ranbir<span>.</span>kalia</div>
+    <div class="nav-links">
+      <a href="#about"><span class="idx">01</span>About</a>
+      <a href="#skills"><span class="idx">02</span>Skills</a>
+      <a href="#projects"><span class="idx">03</span>Projects</a>
+      <a href="#contact"><span class="idx">04</span>Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="cell">
+      <div class="cell-body">
+        <div class="term-line"><span class="prompt">ranbir@portfolio</span>:~$ whoami</div>
+        <div class="term-out">
+          <h1 class="name" id="typedName"></h1>
+          <div class="role-line">B.Tech Artificial Intelligence &amp; Machine Learning · Class of 2027</div>
+          <p class="hero-desc">I build practical AI-powered software — an LLM chatbot trained for empathetic conversation, a multimodal assistant that responds to voice and hand gestures, and the full-stack apps that hold them together. Based in Panchkula, Haryana, India.</p>
+          <div class="hero-links">
+            <a class="btn btn-primary" href="mailto:ranbirkalia@gmail.com">Email me</a>
+            <a class="btn btn-ghost" href="https://github.com/ranbircgc" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn btn-ghost" href="https://linkedin.com/in/ranbir-kalia-27184b219" target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="num">3</div><div class="lbl">AWS certifications</div></div>
+          <div class="stat"><div class="num">2</div><div class="lbl">AI projects shipped</div></div>
+          <div class="stat"><div class="num">2.5</div><div class="lbl">yrs class representative</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="cell reveal">
+      <div class="cell-marker"><span class="in">In [1]:</span> cat about.md</div>
+      <div class="cell-body">
+        <h2 class="sec-title">About <span class="comment"># who I am</span></h2>
+        <div class="about-text">
+          <p>I'm an undergraduate <strong>AI &amp; Machine Learning</strong> student at Chandigarh Group of Colleges, currently in my final year. Most of my learning happens by building — I'd rather ship a working chatbot than just read about transformers.</p>
+          <p>My hands-on work centers on <strong>generative AI and LLM integration</strong>: prompting GPT-4.1 through Azure OpenAI for context-aware conversation, and running local models through <strong>Ollama</strong> for a multimodal assistant that also understands voice and hand gestures via MediaPipe. On the side, I'm <strong>AWS Academy certified</strong> across Cloud Operations, Cloud Security Foundations, and Data Engineering.</p>
+          <p>Outside of code, I've led teams — as Team Leader at Smart India Hackathon 2023, Senior Director at CGCMUN, and Class Representative for two and a half years. I'm currently looking for an entry-level <strong>AI Engineer / GenAI role</strong> where I can keep building.</p>
+        </div>
+        <div class="lang-row">languages: <span>English</span>, <span>Hindi</span>, <span>Punjabi</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="cell reveal">
+      <div class="cell-marker"><span class="in">In [2]:</span> print(skills)</div>
+      <div class="cell-body">
+        <h2 class="sec-title">Skills <span class="comment"># what I work with</span></h2>
+        <div class="skill-groups">
+          <div class="skill-card">
+            <div class="key">generative_ai</div>
+            <div class="tag-row">
+              <span class="tag">GPT-4.1 / Azure OpenAI</span>
+              <span class="tag">Ollama (local inference)</span>
+              <span class="tag">Prompt engineering</span>
+              <span class="tag">Conversational AI design</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="key">ai_ml_foundations</div>
+            <div class="tag-row">
+              <span class="tag">Machine Learning basics</span>
+              <span class="tag">Multimodal AI</span>
+              <span class="tag">Voice recognition</span>
+              <span class="tag">Gesture recognition (MediaPipe)</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="key">frameworks_and_tools</div>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">Gradio</span>
+              <span class="tag">React.js</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">VS Code</span>
+              <span class="tag">Git</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="key">cloud</div>
+            <div class="tag-row">
+              <span class="tag">Microsoft Azure (Azure OpenAI)</span>
+              <span class="tag">AWS Cloud Operations</span>
+              <span class="tag">AWS Cloud Security</span>
+              <span class="tag">AWS Data Engineering</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="key">data_and_analytics</div>
+            <div class="tag-row">
+              <span class="tag">Excel</span>
+              <span class="tag">Tableau</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="key">security</div>
+            <div class="tag-row">
+              <span class="tag">Network security fundamentals</span>
+              <span class="tag">Threat analysis</span>
+              <span class="tag">Ethical hacking basics</span>
+              <span class="tag">Software testing</span>
+            </div>
+          </div>
+        </div>
+        <div class="skill-groups" style="margin-top:16px;">
+          <div class="skill-card">
+            <div class="key">programming_languages</div>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">C++</span>
+              <span class="tag">C</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <div class="key">other</div>
+            <div class="tag-row">
+              <span class="tag">Git-based workflow</span>
+              <span class="tag">Cross-functional collaboration</span>
+              <span class="tag">Technical leadership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="cell reveal">
+      <div class="cell-marker"><span class="in">In [3]:</span> ls -la ./projects</div>
+      <div class="cell-body">
+        <h2 class="sec-title">Projects <span class="comment"># things I've built</span></h2>
+        <div class="proj-grid">
+
+          <div class="proj-card">
+            <div class="proj-top">
+              <div class="proj-name">mental_health_buddy<span class="ext">.py</span></div>
+              <div class="proj-role">Solo project</div>
+            </div>
+            <p class="proj-desc">An AI-powered mental health support chatbot built on Azure OpenAI GPT-4.1. I engineered prompts for empathetic, context-aware responses across multi-turn conversations, and built the interface in Gradio for an accessible, browser-based experience.</p>
+            <div class="proj-tags">
+              <span class="tag">Python</span><span class="tag">Azure OpenAI GPT-4.1</span><span class="tag">Gradio</span>
+            </div>
+          </div>
+
+          <div class="proj-card">
+            <div class="proj-top">
+              <div class="proj-name">visara<span class="ext">/</span></div>
+              <div class="proj-role">Solo project</div>
+            </div>
+            <p class="proj-desc">A multimodal AI virtual assistant that integrates a locally-run LLM via Ollama with real-time voice and hand-gesture recognition through MediaPipe. I built the front end in React.js and Tailwind CSS, connected to a Python backend that handles model inference and gesture events.</p>
+            <div class="proj-tags">
+              <span class="tag">Python</span><span class="tag">React.js</span><span class="tag">Tailwind CSS</span><span class="tag">Ollama</span><span class="tag">MediaPipe</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="cell reveal">
+      <div class="cell-marker"><span class="in">In [4]:</span> cat certifications.json</div>
+      <div class="cell-body">
+        <h2 class="sec-title">Certifications</h2>
+        <div class="cert-list">
+          <div class="cert-row">
+            <div>
+              <div class="cert-name">AWS Academy Graduate — Cloud Operations</div>
+              <div class="cert-issuer">Amazon Web Services</div>
+            </div>
+            <div class="cert-date">Mar 2025</div>
+          </div>
+          <div class="cert-row">
+            <div>
+              <div class="cert-name">AWS Academy Graduate — Cloud Security Foundations</div>
+              <div class="cert-issuer">Amazon Web Services</div>
+            </div>
+            <div class="cert-date">Sep 2024</div>
+          </div>
+          <div class="cert-row">
+            <div>
+              <div class="cert-name">AWS Academy Graduate — Data Engineering</div>
+              <div class="cert-issuer">Amazon Web Services</div>
+            </div>
+            <div class="cert-date">Nov 2023</div>
+          </div>
+          <div class="cert-row">
+            <div>
+              <div class="cert-name">MS Excel</div>
+              <div class="cert-issuer">TestDome</div>
+            </div>
+            <div class="cert-date">Mar 2024</div>
+          </div>
+          <div class="cert-row">
+            <div>
+              <div class="cert-name">Cybersecurity Training (30 days)</div>
+              <div class="cert-issuer">Network security, threat analysis, ethical hacking fundamentals</div>
+            </div>
+            <div class="cert-date">Jun 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP + EDUCATION -->
+  <section id="leadership-education">
+    <div class="cell reveal">
+      <div class="cell-marker"><span class="in">In [5]:</span> cat leadership.log education.log</div>
+      <div class="cell-body">
+        <div class="two-col">
+          <div>
+            <div class="sub-hdr">LEADERSHIP &amp; EXTRACURRICULAR</div>
+            <div class="timeline-item">
+              <div class="role">Senior Director</div>
+              <div class="org">CGCMUN 2026</div>
+            </div>
+            <div class="timeline-item">
+              <div class="role">Under Secretary General — Branding</div>
+              <div class="org">CGCMUN 2025</div>
+            </div>
+            <div class="timeline-item">
+              <div class="role">Team Leader</div>
+              <div class="org">Smart India Hackathon 2023 · Led a student team through problem-statement selection, solution design, and final submission at a national-level government innovation hackathon</div>
+            </div>
+            <div class="timeline-item">
+              <div class="role">Class Representative</div>
+              <div class="org">CGC Landran · Student Coordinator for Parivartan &amp; National Science Day, among other campus events</div>
+              <div class="yrs">2.5 years</div>
+            </div>
+            <p style="font-family:var(--mono);font-size:12.5px;color:var(--text-faint);margin-top:6px;">Beyond these, I've coordinated and helped run multiple other college events and fests as part of my role.</p>
+          </div>
+          <div>
+            <div class="sub-hdr">EDUCATION</div>
+            <div class="edu-item">
+              <div class="degree">B.Tech, Artificial Intelligence and Machine Learning</div>
+              <div class="school">Chandigarh Group of Colleges, Landran</div>
+              <div class="meta">2023–2027 · CGPA 7.76 (till 6th sem)</div>
+            </div>
+            <div class="edu-item">
+              <div class="degree">Senior Secondary (CBSE)</div>
+              <div class="school">Govt. Model Sr. Sec. School, Sector 27-C, Chandigarh</div>
+              <div class="meta">2022–2023 · 65.2%</div>
+            </div>
+            <div class="edu-item">
+              <div class="degree">Secondary (ICSE)</div>
+              <div class="school">Saupin's School, Panchkula, Haryana</div>
+              <div class="meta">2020–2021 · 92.4%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="cell contact-cell reveal">
+      <div class="cell-marker"><span class="in">In [6]:</span> contact.send()</div>
+      <div class="cell-body">
+        <h2 class="sec-title">Let's talk <span class="comment"># open to entry-level AI Engineer / GenAI roles</span></h2>
+        <p class="hero-desc" style="margin-top:6px;">If you're hiring for prompt engineering, LLM integration, or full-stack AI work, I'd like to hear from you.</p>
+        <div class="contact-grid">
+          <a class="contact-card" href="mailto:ranbirkalia@gmail.com">
+            <div class="k">Email</div><div class="v">ranbirkalia@gmail.com</div>
+          </a>
+          <a class="contact-card" href="tel:+917657855605">
+            <div class="k">Phone</div><div class="v">+91 76578 55605</div>
+          </a>
+          <a class="contact-card" href="https://linkedin.com/in/ranbir-kalia-27184b219" target="_blank" rel="noopener">
+            <div class="k">LinkedIn</div><div class="v">/in/ranbir-kalia-27184b219</div>
+          </a>
+          <a class="contact-card" href="https://github.com/ranbircgc" target="_blank" rel="noopener">
+            <div class="k">GitHub</div><div class="v">/ranbircgc</div>
+          </a>
+          <div class="contact-card">
+            <div class="k">Location</div><div class="v">Panchkula, Haryana, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ranbir Kalia</span>
+    <span>built with HTML, CSS &amp; JS</span>
+  </div>
+</footer>
+
+<script>
+  // Typewriter for hero name
+  (function(){
+    var el = document.getElementById('typedName');
+    var text = 'Ranbir Kalia';
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduced){
+      el.textContent = text;
+      return;
+    }
+    var i = 0;
+    function type(){
+      if(i <= text.length){
+        el.innerHTML = text.slice(0,i) + '<span class="cursor"></span>';
+        i++;
+        setTimeout(type, 65);
+      } else {
+        el.innerHTML = text + '<span class="cursor"></span>';
+      }
+    }
+    type();
+  })();
+
+  // Active nav link tracking + smooth scroll on click
+  (function(){
+    var navLinks = document.querySelectorAll('.nav-links a');
+    var sections = [];
+    navLinks.forEach(function(link){
+      var id = link.getAttribute('href').slice(1);
+      var sec = document.getElementById(id);
+      if(sec){ sections.push({link:link, sec:sec}); }
+    });
+
+    navLinks.forEach(function(link){
+      link.addEventListener('click', function(e){
+        var id = link.getAttribute('href').slice(1);
+        var target = document.getElementById(id);
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    if('IntersectionObserver' in window && sections.length){
+      var navObs = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          var match = sections.find(function(s){ return s.sec === entry.target; });
+          if(match && entry.isIntersecting){
+            sections.forEach(function(s){ s.link.classList.remove('active'); });
+            match.link.classList.add('active');
+          }
+        });
+      }, {rootMargin:'-40% 0px -50% 0px', threshold:0});
+      sections.forEach(function(s){ navObs.observe(s.sec); });
+    }
+  })();
+
+  // Scroll reveal
+  (function(){
+    var items = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('in-view'); });
+      return;
+    }
+    var obs = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    items.forEach(function(el){ obs.observe(el); });
+  })();
+</script>
+
+</body>
+</html>
