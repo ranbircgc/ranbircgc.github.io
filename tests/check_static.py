@@ -18,7 +18,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags[tag] = self.tags.get(tag, 0) + 1
-        if tag == "a" and attrs.get("href", "").endswith("/Ranbir_Kalia_Resume.pdf"):
+        if tag == "a" and urlsplit(attrs.get("href", "")).path.endswith("/Ranbir_Kalia_Resume.pdf"):
             self.resumes.append(attrs)
         if "id" in attrs:
             self.ids.append(attrs["id"])
