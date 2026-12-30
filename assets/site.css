@@ -18,9 +18,6 @@ html[data-theme="dark"]{color-scheme:dark;--paper:#132526;--card:#1d3334;--ink:#
 .case-screenshot{margin:28px 0;background:var(--card);padding:8px;border:1px solid var(--line);border-radius:6px}
 .case-screenshot img{width:100%;height:auto;border:1px solid var(--line)}
 .case-screenshot figcaption{font-size:13px;color:var(--muted);padding:12px 8px 6px}
-.cursor-halo{display:none;position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:1000}
-.cursor-halo:after{content:"";position:absolute;width:22px;height:22px;border:1.5px solid var(--accent);border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:width .15s,height .15s,opacity .15s;box-shadow:0 0 0 1px var(--paper)}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor-halo{display:block}.cursor-halo.is-visible:after{opacity:.62}.cursor-halo.is-active:after{width:36px;height:36px;opacity:.8}}
 @media(max-width:720px){.hero-copy .hero-lead{line-height:1.6}.hero-copy .inline-links{margin-top:8px}.hero-copy .buttons{gap:9px}}
 
 /* Second visual direction: neutral editorial, integrated portrait and open project rows. */
@@ -300,4 +297,144 @@ body:not(:has(.cinema-hero)) .nav-wrap{border-bottom:1px solid var(--line);min-h
   .cinema-canvas{height:328px}
   .cinema-canvas img{height:400px;width:320px;top:-29px}
   .cinema-content h1{font-size:2.85rem}
+}
+
+/* Cross-document navigation: native same-origin transitions, no link interception.
+   The navigation stays in a shared snapshot while page content gently crossfades. */
+@view-transition { navigation: auto; }
+.site-header{view-transition-name:portfolio-navigation}
+@media(min-width:951px){
+  body:has(.cinema-hero) .site-header,body:not(:has(.cinema-hero)) .site-header{
+    position:sticky;top:0;left:auto;right:auto;z-index:20;
+    background:var(--paper);background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(16px);border:0;
+  }
+  body:has(.cinema-hero) .site-header{margin-bottom:-84px}
+  body:not(:has(.cinema-hero)) .site-header{margin-bottom:0}
+  body:has(.cinema-hero) .nav-wrap,body:not(:has(.cinema-hero)) .nav-wrap{min-height:84px;border:0}
+}
+@media(max-width:950px){
+  body:has(.cinema-hero) .site-header,body:not(:has(.cinema-hero)) .site-header{
+    position:relative;top:auto;left:auto;right:auto;background:var(--paper);backdrop-filter:none;border:0;margin-bottom:0;
+  }
+  body:has(.cinema-hero) .nav-wrap,body:not(:has(.cinema-hero)) .nav-wrap{min-height:76px;border:0}
+}
+@media(max-width:720px){
+  body:has(.cinema-hero) .nav-wrap,body:not(:has(.cinema-hero)) .nav-wrap{min-height:68px}
+}
+::view-transition-group(root){animation-duration:220ms;animation-timing-function:cubic-bezier(.2,.65,.35,1)}
+::view-transition-old(root){animation:180ms ease-out both portfolio-page-out;mix-blend-mode:normal}
+::view-transition-new(root){animation:220ms cubic-bezier(.2,.65,.35,1) both portfolio-page-in;mix-blend-mode:normal}
+::view-transition-group(portfolio-navigation){animation-duration:220ms;animation-timing-function:ease-out}
+::view-transition-old(portfolio-navigation){animation:160ms ease-out both portfolio-page-out;mix-blend-mode:normal}
+::view-transition-new(portfolio-navigation){animation:160ms ease-out both portfolio-page-in;mix-blend-mode:normal}
+@keyframes portfolio-page-out{from{opacity:1}to{opacity:0}}
+@keyframes portfolio-page-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  @view-transition { navigation: none; }
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+/* Theme-specific portrait: the approved formal photograph belongs to the
+   light editorial treatment; the navy artistic portrait remains in dark mode. */
+.cinema-canvas .portrait-light{display:none}
+html[data-theme="light"] .cinema-canvas .portrait-dark{display:none}
+html[data-theme="light"] .cinema-canvas .portrait-light{display:block;width:630px;height:840px;left:calc(50% + 18px);top:-26px;object-fit:cover}
+html[data-theme="light"] .cinema-canvas{background:radial-gradient(ellipse at 74% 47%,#d9e3f198,transparent 64%)}
+html[data-theme="light"] .cinema-light{background:radial-gradient(ellipse at 74% 45%,#ecf0f6,transparent 70%)}
+html[data-theme="light"] .cinema-canvas:after{background:linear-gradient(90deg,var(--paper) 0%,var(--paper) 22%,transparent 70%),linear-gradient(0deg,var(--paper),transparent 31%,transparent 88%,var(--paper))}
+html[data-theme="light"] .cinema-canvas .portrait-light{
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 20%,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 10%,#000 66%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 20%,#000 80%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 10%,#000 66%,transparent 100%);
+}
+.cinema-signal{position:absolute;left:calc(50% - 20px);top:10%;width:min(680px,52vw);height:auto;color:var(--accent);opacity:.48;pointer-events:none;overflow:visible}
+.cinema-signal .signal-trace path{stroke-dasharray:1;stroke-dashoffset:0;animation:signal-draw 1.25s cubic-bezier(.35,.65,.3,1) both}
+.cinema-signal .signal-nodes{animation:signal-nodes .95s .25s both}
+@keyframes signal-draw{from{stroke-dashoffset:1;opacity:.3}to{stroke-dashoffset:0}}
+@keyframes signal-nodes{from{opacity:0}to{opacity:1}}
+html[data-theme="light"] .cinema-signal{color:#5274ad;opacity:.38}
+@media(hover:hover) and (pointer:fine) and (min-width:951px) and (prefers-reduced-motion:no-preference){
+  .cinema-canvas img{transform:translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0);transition:transform .25s cubic-bezier(.2,.7,.35,1)}
+  .cinema-signal{transform:translate3d(var(--signal-x,0px),var(--signal-y,0px),0);transition:transform .32s cubic-bezier(.2,.7,.35,1)}
+  .card-actions a .arrow,.hero-contact .arrow{display:inline-block;transition:transform .2s ease}
+  .card-actions a:hover .arrow,.hero-contact:hover .arrow{transform:translate(3px,-2px)}
+}
+@media(max-width:950px){
+  html[data-theme="light"] .cinema-canvas .portrait-light{left:50%;width:375px;height:500px;top:-28px;transform:translateX(-50%);object-fit:cover}
+  html[data-theme="light"] .cinema-canvas:after{background:linear-gradient(0deg,var(--paper),transparent 29%,transparent 92%,var(--paper))}
+  .cinema-signal{left:50%;top:0;width:min(530px,90vw);transform:translateX(-50%);opacity:.34}
+}
+@media(max-width:720px){html[data-theme="light"] .cinema-canvas .portrait-light{width:326px;height:435px;top:-28px}}
+@media(max-width:375px){html[data-theme="light"] .cinema-canvas .portrait-light{width:300px;height:400px;top:-27px}}
+@media(prefers-reduced-motion:reduce){.cinema-signal path,.cinema-signal .signal-nodes{animation:none!important;stroke-dashoffset:0;opacity:1}.cinema-canvas img,.cinema-signal{transition:none!important}}
+.copy-feedback{min-height:1.6em;font-size:13px;color:var(--accent);font-weight:650;margin:8px 0 0}
+.contact-copy{background:transparent!important;border:1px solid color-mix(in srgb,var(--ink) 45%,transparent)!important;color:var(--ink)!important}
+.contact-copy:hover,.contact-copy:focus-visible,.contact-copy.copied{border-color:var(--accent)!important;color:var(--accent)!important}
+.contact-strip .copy-guidance{grid-column:2;font-size:13px;line-height:1.6;color:var(--muted)}
+.contact-address{color:var(--ink);font-weight:650;user-select:all}
+.contact-strip .copy-feedback{grid-column:2;margin-top:-12px}
+@media(max-width:720px){.contact-strip .copy-guidance,.contact-strip .copy-feedback{grid-column:1}.contact-strip .copy-feedback{margin-top:0}}
+
+/* Product showcases are grounded in real app captures, with natural aspect
+   ratios and a visible affordance to inspect the exact interface in full. */
+.work-features .card,.section .card:has(> .project-preview){
+  display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(26px,4.8vw,68px);
+  align-items:center;padding:46px 0 60px;
+}
+.work-features .card .card-info,.section .card:has(> .project-preview) .card-info{
+  grid-column:1;grid-row:1;order:0;text-align:left;align-items:flex-start;margin:0;max-width:none;
+}
+.work-features .card .project-preview,.section .card:has(> .project-preview) .project-preview{
+  grid-column:2;grid-row:1;max-width:none;width:100%;margin:0;align-self:center;overflow:visible;
+}
+.work-features .card-number{justify-content:flex-start;flex-wrap:wrap;gap:9px 15px}
+.work-features .card-info h3{font-size:clamp(2rem,3.8vw,3.3rem);line-height:1.04}
+.work-features .card-info p{font-size:16px;line-height:1.65;text-wrap:pretty}
+.work-features .card-actions,.work-features .tags{justify-content:flex-start}
+.project-preview,.work-features .project-preview,.case-product-preview{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 20px 50px color-mix(in srgb,var(--ink) 8%,transparent);padding:8px;
+}
+.project-media-link{position:relative;display:block;padding:0;border-radius:6px;overflow:hidden;background:#111923;line-height:0}
+.project-preview img,.work-features .project-preview img{
+  width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:6px;
+  display:block;transition:transform .22s ease;
+}
+.project-preview figcaption,.work-features .project-preview figcaption{
+  color:var(--muted);background:transparent;padding:12px 7px 5px;text-align:left;
+  font:550 11px/1.5 var(--body);letter-spacing:.01em;
+}
+.media-affordance{
+  position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:7px;padding:9px 11px;
+  background:#0c1320ed;color:#f0f5ff;border:1px solid #b6c9e0a0;border-radius:5px;
+  font:650 12px/1.3 var(--body);transition:transform .2s ease,background .2s ease;pointer-events:none;
+}
+.media-affordance svg{width:14px;height:14px;flex:none}
+.project-media-link:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .project-media-link:hover .media-affordance,.project-media-link:focus-visible .media-affordance{transform:translate(-3px,-3px);background:#263f67;color:#fff}
+  .project-media-link:hover img{transform:scale(1.012)}
+}
+.case-hero{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(26px,4.5vw,65px)}
+.case-product-preview{width:100%}
+.contact-strip .copy-guidance,.contact-strip .copy-feedback{margin:10px 0 0;grid-column:auto}
+.contact-strip .copy-feedback{min-height:1.6em}
+@media(max-width:800px){
+  .work-features .card,.section .card:has(> .project-preview){grid-template-columns:1fr;gap:24px;padding:32px 0 42px}
+  .work-features .card .card-info,.section .card:has(> .project-preview) .card-info{grid-column:1;grid-row:1}
+  .work-features .card .project-preview,.section .card:has(> .project-preview) .project-preview{grid-column:1;grid-row:2}
+  .case-hero{grid-template-columns:1fr}
+  .project-preview,.work-features .project-preview,.case-product-preview{padding:5px;border-radius:8px}
+  .media-affordance{bottom:7px;right:7px;padding:7px 9px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.project-preview img,.media-affordance{transition:none!important}}
+
+.project-media-link{cursor:pointer}
+/* Soften the light portrait's upper edge beneath the shared navigation.
+   Its native warm background fades into the pale editorial canvas. */
+@media(min-width:951px){
+  html[data-theme="light"] .cinema-canvas .portrait-light{top:20px;width:600px;height:800px;left:calc(50% + 39px);
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 17%,#000 65%,transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 17%,#000 65%,transparent 100%);
+  }
 }

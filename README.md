@@ -20,10 +20,10 @@ Open http://localhost:8000/. The site uses local HTML, CSS, JavaScript and fonts
 - About: education, credentials, skills, leadership and contact.
 - Static 404 page, sitemap, robots file and social preview.
 
-The theme preference is stored locally in the browser. There is no external analytics, tracking pixel, third-party font service or contact-data collection. Reduced-motion preferences disable decorative motion and the cursor halo. Essential content and navigation work with JavaScript disabled.
+The theme preference is stored locally in the browser. There is no external analytics, tracking pixel, third-party font service or contact-data collection. Reduced-motion preferences disable decorative motion, portrait depth and cross-document transitions. Essential content and navigation work with JavaScript disabled. Native pointer behavior is retained. The mail link opens the device email app, while a copy control lets visitors use any mail service.
 
 ## Design and quality
 
-Design follows practical accessibility and performance guidance from the [WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) and [Core Web Vitals](https://web.dev/articles/vitals). Space Grotesk is locally hosted under the included SIL Open Font License in `assets/`.
+Design follows practical accessibility and performance guidance from the [WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) and [Core Web Vitals](https://web.dev/articles/vitals). Native [cross-document view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) progressively enhance same-origin navigation without replacing browser history. Motion follows [Apple HIG motion](https://developer.apple.com/design/human-interface-guidelines/motion) and [web.dev animation performance](https://web.dev/articles/animations-guide) guidance. Space Grotesk is locally hosted under the included SIL Open Font License in `assets/`.
 
 Only the public portfolio repository is deployed. Models and private project data are not hosted by the portfolio.

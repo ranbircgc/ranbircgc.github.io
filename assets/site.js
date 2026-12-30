@@ -17,6 +17,24 @@
   }
   setTheme(stored==='light'||stored==='dark'?stored:'dark');
   theme?.addEventListener('click',()=>{stored=root.dataset.theme==='dark'?'light':'dark';setTheme(stored,true);});
+  // A low-priority, same-origin document hint on deliberate navigation intent.
+  // Native anchors retain normal click, history, keyboard and download behavior.
+  const prefetched = new Set();
+  const connection = navigator.connection;
+  if(!connection?.saveData && !['slow-2g','2g'].includes(connection?.effectiveType)){
+    const hint = event => {
+      const link = event.target.closest?.('.nav-links a[href]');
+      if(!link || link.hasAttribute('download') || link.target === '_blank')return;
+      const url = new URL(link.href,location.href);
+      if(url.origin !== location.origin || url.hash || url.pathname === location.pathname || prefetched.has(url.href))return;
+      if(!['/','/projects/','/about/'].includes(url.pathname))return;
+      prefetched.add(url.href);
+      const resource=document.createElement('link');resource.rel='prefetch';resource.href=url.href;resource.as='document';
+      document.head.append(resource);
+    };
+    document.querySelector('.nav-links')?.addEventListener('pointerover',hint,{passive:true});
+    document.querySelector('.nav-links')?.addEventListener('focusin',hint);
+  }
   const filters=[...document.querySelectorAll('[data-filter]')];
   const cards=[...document.querySelectorAll('[data-project]')];
   const status=document.querySelector('#filter-status');
@@ -27,35 +45,40 @@
     cards.forEach(card=>{const show=key==='all'||card.dataset.project.split(' ').includes(key);card.hidden=!show;if(show)count++;});
     if(status)status.textContent=`${count} project${count===1?'':'s'} shown`;
   });
-  const copy=document.querySelector('[data-copy-email]');
-  copy?.addEventListener('click',async()=>{
-    const msg=document.querySelector('#copy-status');
-    try{await navigator.clipboard.writeText(copy.dataset.copyEmail);if(msg)msg.textContent='Email address copied.';}
-    catch{if(msg)msg.textContent='Copy unavailable. Select the email address above.';}
-  });
-  // The halo is decorative: retain the native pointer, never capture events.
-  const pointer=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const halo=document.createElement('div');
-  halo.className='cursor-halo'; halo.setAttribute('aria-hidden','true');
-  let frame=0, xpos=0, ypos=0;
-  function hideHalo(){halo.classList.remove('is-visible','is-active');}
-  function moveHalo(event){
-    if(!pointer.matches||event.pointerType!=='mouse'){hideHalo();return;}
-    xpos=event.clientX;ypos=event.clientY;
-    const target=event.target;
-    halo.classList.toggle('is-active',target instanceof Element&&!!target.closest('a[href],button,summary'));
-    halo.classList.add('is-visible');
-    if(!frame)frame=requestAnimationFrame(()=>{halo.style.transform=`translate3d(${xpos}px,${ypos}px,0)`;frame=0;});
+  // Native mailto opens the local app; copy works independently of mail configuration.
+  for(const copy of document.querySelectorAll('[data-copy-email]')){
+    copy.addEventListener('click',async()=>{
+      const email=copy.dataset.copyEmail;
+      const host=copy.closest('.contact-strip,.contact-panel,.split')||copy.parentElement;
+      const msg=host.querySelector('.copy-feedback')||document.querySelector('#copy-status');
+      let copied=false;
+      try{await navigator.clipboard.writeText(email);copied=true;}catch{
+        // Fallback for older browsers or clipboard policy restrictions.
+        const field=document.createElement('textarea');field.value=email;
+        field.setAttribute('readonly','');field.style.cssText='position:fixed;left:-9999px;top:0';
+        document.body.append(field);field.select();
+        try{copied=document.execCommand('copy');}catch{}field.remove();copy.focus();
+      }
+      copy.classList.toggle('copied',copied);
+      if(msg)msg.textContent=copied?'Email address copied. Paste it into any email service.':'Copy is unavailable. Select and copy the email address shown above.';
+      clearTimeout(copy._copyTimer);if(copied)copy._copyTimer=setTimeout(()=>copy.classList.remove('copied'),1800);
+    });
   }
-  function syncHalo(){
-    if(pointer.matches){if(!halo.isConnected)document.body.append(halo);}
-    else{hideHalo();halo.remove();}
+  // Pointer-reactive depth only on a fine mouse/trackpad, with no loop while idle.
+  const motion=matchMedia('(hover: hover) and (pointer: fine) and (min-width: 951px) and (prefers-reduced-motion: no-preference)');
+  const hero=document.querySelector('.cinema-hero');
+  if(hero){
+    let frame=0, px=0, py=0;
+    const reset=()=>{cancelAnimationFrame(frame);frame=0;hero.style.removeProperty('--portrait-x');hero.style.removeProperty('--portrait-y');hero.style.removeProperty('--signal-x');hero.style.removeProperty('--signal-y')};
+    hero.addEventListener('pointermove',event=>{
+      if(!motion.matches||event.pointerType!=='mouse'){reset();return;}
+      const rect=hero.getBoundingClientRect();
+      px=Math.max(-1,Math.min(1,(event.clientX-rect.left-rect.width/2)/(rect.width/2)));
+      py=Math.max(-1,Math.min(1,(event.clientY-rect.top-rect.height/2)/(rect.height/2)));
+      if(!frame)frame=requestAnimationFrame(()=>{hero.style.setProperty('--portrait-x',(px*13).toFixed(2)+'px');hero.style.setProperty('--portrait-y',(py*8).toFixed(2)+'px');hero.style.setProperty('--signal-x',(-px*9).toFixed(2)+'px');hero.style.setProperty('--signal-y',(-py*6).toFixed(2)+'px');frame=0;});
+    },{passive:true});
+    hero.addEventListener('pointerleave',reset);window.addEventListener('blur',reset);motion.addEventListener?.('change',reset);
   }
-  syncHalo();pointer.addEventListener?.('change',syncHalo);
-  window.addEventListener('pointermove',moveHalo,{passive:true});
-  document.documentElement.addEventListener('pointerleave',hideHalo);
-  window.addEventListener('blur',hideHalo);
-  document.addEventListener('keydown',hideHalo);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
     const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('reveal-pending');observer.unobserve(entry.target);}}},{threshold:0.1});
     document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
