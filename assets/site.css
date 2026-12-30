@@ -549,3 +549,11 @@ html[data-theme="light"] .cinema-canvas .portrait-light{
   .motion-ready .reveal-pending{animation:work-reveal .68s cubic-bezier(.2,.7,.35,1) both}
 }
 @keyframes work-reveal{from{opacity:.74;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* Independent transform properties keep reveal motion and hover lift from
+   competing. Once a reveal completes, its animation no longer pins a transform. */
+@media(prefers-reduced-motion:no-preference){
+  .js .reveal-pending,.js .reveal-pending .card-info,.js .reveal-pending .project-preview{animation-fill-mode:backwards}
+}
+@keyframes work-reveal{from{opacity:.74;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes preview-reveal{from{opacity:.54;translate:0 18px;scale:.975}to{opacity:1;translate:0 0;scale:1}}
