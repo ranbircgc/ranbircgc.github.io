@@ -85,11 +85,47 @@
       const rect=hero.getBoundingClientRect();
       px=Math.max(-1,Math.min(1,(event.clientX-rect.left-rect.width/2)/(rect.width/2)));
       py=Math.max(-1,Math.min(1,(event.clientY-rect.top-rect.height/2)/(rect.height/2)));
-      if(!frame)frame=requestAnimationFrame(()=>{hero.style.setProperty('--portrait-x',(px*13).toFixed(2)+'px');hero.style.setProperty('--portrait-y',(py*8).toFixed(2)+'px');hero.style.setProperty('--signal-x',(-px*9).toFixed(2)+'px');hero.style.setProperty('--signal-y',(-py*6).toFixed(2)+'px');frame=0;});
+      if(!frame)frame=requestAnimationFrame(()=>{hero.style.setProperty('--portrait-x',(px*26).toFixed(2)+'px');hero.style.setProperty('--portrait-y',(py*16).toFixed(2)+'px');hero.style.setProperty('--signal-x',(-px*17).toFixed(2)+'px');hero.style.setProperty('--signal-y',(-py*10).toFixed(2)+'px');frame=0;});
     },{passive:true});
     hero.addEventListener('pointerleave',reset);window.addEventListener('blur',reset);motion.addEventListener?.('change',reset);
   }
+  // A tiny kinetic accent follows the same paper-plane cursor, never
+  // replaces it, changes its icon on hover, or obscures the actual hotspot.
+  const kineticMedia=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
+  const streak=document.createElement('div');
+  streak.className='pointer-kinetic';streak.setAttribute('aria-hidden','true');
+  streak.innerHTML='<svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="m25 25 5 5m1-11 7 1m-19 11 1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  let streakFrame=0,streakTimer=0,streakX=0,streakY=0,streakReady=false,lastCursorTarget=null,lastCursorAllowed=false;
+  const resetStreak=()=>{cancelAnimationFrame(streakFrame);clearTimeout(streakTimer);streakFrame=0;streak.classList.remove('is-moving','is-click')};
+  const syncStreak=()=>{if(kineticMedia.matches&&streakReady){if(!streak.isConnected)document.body.append(streak);}else{resetStreak();streak.remove();}};
+  // Only draw the accent after a real custom cursor asset has loaded.
+  // CSS alone provides the precise native fallback if loading or JS fails.
+  const cursorAsset=new Image();const cursorBase=new URL('.',document.querySelector('script[src*="site.js"]')?.src||location.href);
+  cursorAsset.onload=()=>{streakReady=cursorAsset.naturalWidth===32&&cursorAsset.naturalHeight===32;syncStreak()};
+  cursorAsset.onerror=()=>{if(!cursorAsset.src.endsWith('.png'))cursorAsset.src=new URL('pointer-dart.png',cursorBase).href;else{streakReady=false;syncStreak()}};
+  if(kineticMedia.matches)cursorAsset.src=new URL('pointer-dart.svg',cursorBase).href;
+  const cursorAllowsAccent=target=>{
+    if(!(target instanceof Element))return false;
+    if(target===lastCursorTarget)return lastCursorAllowed;
+    lastCursorTarget=target;
+    const cursor=getComputedStyle(target).cursor;
+    lastCursorAllowed=cursor.includes('pointer-dart');
+    return lastCursorAllowed;
+  };
+  window.addEventListener('pointermove',event=>{
+    if(!kineticMedia.matches||!streakReady||event.pointerType!=='mouse'||!cursorAllowsAccent(event.target)){resetStreak();return;}
+    streakX=event.clientX-4;streakY=event.clientY-3;
+    if(!streakFrame)streakFrame=requestAnimationFrame(()=>{streak.style.transform=`translate3d(${streakX}px,${streakY}px,0)`;streakFrame=0});
+    streak.classList.add('is-moving');clearTimeout(streakTimer);streakTimer=setTimeout(()=>streak.classList.remove('is-moving'),280);
+  },{passive:true});
+  window.addEventListener('pointerdown',event=>{
+    if(!kineticMedia.matches||!streakReady||event.pointerType!=='mouse'||!cursorAllowsAccent(event.target))return;
+    streak.classList.remove('is-click');requestAnimationFrame(()=>streak.classList.add('is-click'));
+    setTimeout(()=>streak.classList.remove('is-click'),260);
+  },{passive:true});
+  window.addEventListener('blur',resetStreak);document.documentElement.addEventListener('pointerleave',resetStreak);kineticMedia.addEventListener?.('change',()=>{lastCursorTarget=null;if(kineticMedia.matches&&!cursorAsset.src)cursorAsset.src=new URL('pointer-dart.svg',cursorBase).href;syncStreak()});syncStreak();
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
+    document.documentElement.classList.add('motion-ready');
     const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('reveal-pending');observer.unobserve(entry.target);}}},{threshold:0.1});
     document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
   }

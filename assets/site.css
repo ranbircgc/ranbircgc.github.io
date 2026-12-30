@@ -439,14 +439,12 @@ html[data-theme="light"] .cinema-signal{color:#5274ad;opacity:.38}
   }
 }
 
-/* Pointer design: intrinsic 32px SVG and PNG fallback, calibrated at the
-   arrow tip (4,3). The browser renders the cursor, never a floating div. */
+/* One consistent, custom paper-plane pointer, no hover icon swap. The
+   actual cursor stays browser-rendered so the hotspot never lags. */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
-  body{cursor:url("cursor-arrow.svg") 4 3,url("cursor-arrow.png") 4 3,auto}
-  a[href],button,summary,[role="button"],input[type="button"],input[type="submit"]{
-    cursor:url("cursor-action.svg") 4 3,url("cursor-action.png") 4 3,pointer
-  }
-  p,li,blockquote,pre,code,h1,h2,h3,h4,textarea,input:not([type]),input[type="text"],input[type="email"],input[type="search"],input[type="url"],input[type="password"],[contenteditable="true"],.contact-address{cursor:text}
+  body{cursor:url("pointer-dart.svg") 4 3,url("pointer-dart.png") 4 3,auto}
+  a[href],button,summary,[role="button"],input[type="button"],input[type="submit"]{cursor:url("pointer-dart.svg") 4 3,url("pointer-dart.png") 4 3,pointer}
+  textarea,input:not([type]),input[type="text"],input[type="email"],input[type="search"],input[type="url"],input[type="password"],[contenteditable="true"],.contact-address{cursor:text}
   a[href] *,button *,summary *,[role="button"] *{cursor:inherit}
   button:disabled,[aria-disabled="true"],input:disabled{cursor:not-allowed}
 }
@@ -500,3 +498,54 @@ html[data-theme="light"] .cinema-canvas .portrait-light{
 }
 .nav-links a[aria-current="location"]{color:var(--ink)}
 .nav-links a[aria-current="location"]:after{display:block;content:"";left:50%;right:auto;bottom:5px;width:18px;height:2px;transform:translateX(-50%);border-radius:2px;background:var(--accent)}
+
+/* Playful motion system: expressive but short, no delayed links, no loops,
+   no layout-affecting animation. All decorative motion respects preferences. */
+@media(prefers-reduced-motion:no-preference){
+  .cinema-hero .cinema-content .eyebrow{animation:kinetic-intro .68s cubic-bezier(.18,.74,.32,1) both}
+  .cinema-hero .cinema-content h1{animation:kinetic-intro .85s .07s cubic-bezier(.18,.74,.32,1) both}
+  .cinema-hero .cinema-sub{animation:kinetic-intro .82s .14s cubic-bezier(.18,.74,.32,1) both}
+  .cinema-hero .hero-lead{animation:kinetic-intro .82s .21s cubic-bezier(.18,.74,.32,1) both}
+  .cinema-hero .buttons{animation:kinetic-intro .75s .27s cubic-bezier(.18,.74,.32,1) both}
+  .cinema-hero .cinema-footer{animation:kinetic-intro .8s .3s cubic-bezier(.18,.74,.32,1) both}
+  .cinema-canvas img{animation:portrait-playful .95s cubic-bezier(.18,.74,.32,1) both}
+  .cinema-signal{opacity:.58}
+  .cinema-signal .signal-trace path{stroke-width:1.9;animation:signal-draw 1.55s cubic-bezier(.28,.68,.35,1) both}
+  .cinema-signal .signal-nodes{animation:signal-nodes 1s .5s both}
+  .js .reveal-pending{animation:work-reveal .68s cubic-bezier(.2,.7,.35,1) both}
+  .js .reveal-pending .project-preview{animation:preview-reveal .78s .07s cubic-bezier(.2,.7,.35,1) both}
+  .js .reveal-pending .card-info{animation:work-reveal .7s .03s cubic-bezier(.2,.7,.35,1) both}
+  ::view-transition-group(root){animation-duration:340ms;animation-timing-function:cubic-bezier(.2,.7,.35,1)}
+  ::view-transition-old(root){animation:230ms ease-out both portfolio-page-out;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:340ms cubic-bezier(.2,.7,.35,1) both playful-page-in;mix-blend-mode:normal}
+}
+@keyframes kinetic-intro{from{opacity:.68;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes portrait-playful{from{opacity:.48;translate:0 22px;scale:.975}to{opacity:1;translate:0 0;scale:1}}
+@keyframes work-reveal{from{opacity:.5;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes preview-reveal{from{opacity:.54;transform:translateY(18px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes playful-page-in{from{opacity:.22;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .project-preview,.case-product-preview{transition:transform .32s cubic-bezier(.2,.7,.35,1),border-color .2s,box-shadow .25s}
+  .project-preview:has(.project-media-link:hover),.project-preview:focus-within{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 26px 60px color-mix(in srgb,var(--accent) 15%,transparent)}
+  .project-media-link:hover img{transform:scale(1.028)}
+  .media-affordance{transition:transform .25s cubic-bezier(.2,.7,.35,1),background .2s}
+  .project-media-link:hover .media-affordance,.project-media-link:focus-visible .media-affordance{transform:translate(-5px,-5px)}
+  .btn:hover{transform:translateY(-4px)}
+  .about-portrait:hover .about-portrait-art:before{transform:translate(16px,-15px)}
+  .about-portrait:hover .about-portrait-crop img{transform:scale(1.22)}
+}
+.pointer-kinetic{display:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .pointer-kinetic{display:block;position:fixed;width:42px;height:42px;left:0;top:0;z-index:2147483645;pointer-events:none;opacity:0;color:var(--accent);transition:opacity .2s ease}
+  .pointer-kinetic svg{width:42px;height:42px;display:block}
+  .pointer-kinetic.is-moving{opacity:.83}
+  .pointer-kinetic.is-click{opacity:1}
+  .pointer-kinetic.is-click svg{animation:pointer-tap .25s ease-out both;transform-origin:72% 68%}
+  @keyframes pointer-tap{0%{transform:scale(.72);opacity:1}100%{transform:scale(1.23);opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){.pointer-kinetic{display:none!important}}
+@media(prefers-reduced-motion:no-preference){
+  .motion-ready [data-reveal]:not(.reveal-pending){opacity:.74;transform:translateY(16px)}
+  .motion-ready .reveal-pending{animation:work-reveal .68s cubic-bezier(.2,.7,.35,1) both}
+}
+@keyframes work-reveal{from{opacity:.74;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
