@@ -20,7 +20,7 @@ Open http://localhost:8000/. The site uses local HTML, CSS, JavaScript and fonts
 - About: education, credentials, skills, leadership and contact.
 - Static 404 page, sitemap, robots file and social preview.
 
-The theme preference is stored locally in the browser. There is no external analytics, tracking pixel, third-party font service or contact-data collection. Reduced-motion preferences disable decorative motion, portrait depth and cross-document transitions. Essential content and navigation work with JavaScript disabled. Native pointer behavior is retained. The mail link opens the device email app, while a copy control lets visitors use any mail service.
+The theme preference is stored locally in the browser. There is no external analytics, tracking pixel, third-party font service or contact-data collection. Reduced-motion preferences disable decorative motion, portrait depth and cross-document transitions. Essential content and navigation work with JavaScript disabled. A bespoke arrow cursor is used only for a fine hover pointer; text selection, disabled controls, reduced-motion and unsupported browsers keep their native cursor fallback. The web Gmail compose link may require sign-in, the mail app link opens the device email client, and a copy control lets visitors use any mail service.
 
 ## Design and quality
 

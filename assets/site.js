@@ -35,6 +35,16 @@
     document.querySelector('.nav-links')?.addEventListener('pointerover',hint,{passive:true});
     document.querySelector('.nav-links')?.addEventListener('focusin',hint);
   }
+  // The contact entry is a real in-page location on the homepage.
+  if(location.pathname==='/' || location.pathname==='/index.html'){
+    const navHome=document.querySelector('.nav-links a[href="/"]');
+    const navContact=document.querySelector('.nav-links a[href="/#contact"]');
+    const syncLocation=()=>{
+      if(location.hash==='#contact'){navHome?.removeAttribute('aria-current');navContact?.setAttribute('aria-current','location');}
+      else{navContact?.removeAttribute('aria-current');navHome?.setAttribute('aria-current','page');}
+    };
+    syncLocation();window.addEventListener('hashchange',syncLocation);
+  }
   const filters=[...document.querySelectorAll('[data-filter]')];
   const cards=[...document.querySelectorAll('[data-project]')];
   const status=document.querySelector('#filter-status');

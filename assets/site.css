@@ -438,3 +438,65 @@ html[data-theme="light"] .cinema-signal{color:#5274ad;opacity:.38}
     mask-image:linear-gradient(to right,transparent 0%,#000 22%,#000 78%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 17%,#000 65%,transparent 100%);
   }
 }
+
+/* Pointer design: intrinsic 32px SVG and PNG fallback, calibrated at the
+   arrow tip (4,3). The browser renders the cursor, never a floating div. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  body{cursor:url("cursor-arrow.svg") 4 3,url("cursor-arrow.png") 4 3,auto}
+  a[href],button,summary,[role="button"],input[type="button"],input[type="submit"]{
+    cursor:url("cursor-action.svg") 4 3,url("cursor-action.png") 4 3,pointer
+  }
+  p,li,blockquote,pre,code,h1,h2,h3,h4,textarea,input:not([type]),input[type="text"],input[type="email"],input[type="search"],input[type="url"],input[type="password"],[contenteditable="true"],.contact-address{cursor:text}
+  a[href] *,button *,summary *,[role="button"] *{cursor:inherit}
+  button:disabled,[aria-disabled="true"],input:disabled{cursor:not-allowed}
+}
+/* A continuous visual cue for the current page, not just a color change. */
+.nav-links a[aria-current="page"]:after{
+  display:block;left:50%;right:auto;bottom:5px;width:18px;height:2px;
+  transform:translateX(-50%);border-radius:2px;background:var(--accent);content:""
+}
+/* About portrait: art-directed original photograph, modest chest-up crop,
+   subtle offset architectural linework, no facial alteration or new photo. */
+.about-portrait{position:relative;width:min(100%,360px);max-width:none;margin:0;justify-self:end}
+.about-portrait-art{position:relative;padding:9px 12px 12px 8px;isolation:isolate}
+.about-portrait-art:before{content:"";position:absolute;inset:0 0 24px 22px;border:1px solid color-mix(in srgb,var(--accent) 38%,transparent);border-radius:15px;z-index:-1;transform:translate(10px,-8px)}
+.about-portrait-art:after{content:"";position:absolute;left:0;bottom:4px;width:66px;height:3px;background:var(--accent);border-radius:3px;opacity:.85;z-index:2}
+.about-portrait-crop{position:relative;overflow:hidden;aspect-ratio:4 / 5;background:var(--card);border-radius:11px;border:1px solid var(--line);box-shadow:0 20px 50px color-mix(in srgb,var(--ink) 9%,transparent)}
+.about-portrait-crop img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:54% 39%;transform:scale(1.15);transform-origin:54% 31%;mask-image:none;border-radius:0}
+.about-portrait figcaption{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 3px 0 8px;font:600 12px/1.4 var(--body);letter-spacing:.01em;color:var(--muted)}
+.about-portrait figcaption span:first-child{color:var(--ink);font-weight:650}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .about-portrait-art:before,.about-portrait-crop img{transition:transform .35s cubic-bezier(.2,.65,.35,1)}
+  .about-portrait:hover .about-portrait-art:before{transform:translate(13px,-11px)}
+  .about-portrait:hover .about-portrait-crop img{transform:scale(1.17)}
+}
+@media(max-width:720px){.about-portrait{width:min(100%,290px);justify-self:start;margin:10px 10px 0 0}.about-portrait-art{padding:6px 11px 11px 6px}.about-portrait-art:before{border-radius:12px;inset:0 0 20px 19px;transform:translate(7px,-6px)}.about-portrait figcaption{font-size:11px}}
+
+/* Light theme now uses the same approved casual portrait artwork in a true
+   pale-silver editorial palette, never the formal portrait or an inversion. */
+html[data-theme="light"] .cinema-canvas{background:radial-gradient(ellipse at 74% 46%,#e9eef4c4,transparent 67%)}
+html[data-theme="light"] .cinema-light{background:radial-gradient(ellipse at 74% 46%,#f1f3f5,transparent 70%)}
+html[data-theme="light"] .cinema-canvas .portrait-light{
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 20%,#000 77%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 66%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 20%,#000 77%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 66%,transparent 100%);
+  filter:none;
+}
+@media(min-width:951px){
+  html[data-theme="light"] .cinema-canvas .portrait-light{left:calc(50% - 12px);top:-15px;width:684px;height:855px;object-fit:cover}
+}
+@media(max-width:950px){
+  html[data-theme="light"] .cinema-canvas .portrait-light{left:50%;top:-24px;width:400px;height:500px;object-fit:contain;transform:translateX(-50%)}
+}
+@media(max-width:720px){
+  html[data-theme="light"] .cinema-canvas .portrait-light{width:348px;height:435px;top:-30px}
+}
+@media(max-width:375px){
+  html[data-theme="light"] .cinema-canvas .portrait-light{width:320px;height:400px;top:-29px}
+}
+/* Refined About proportions and location feedback on the contact anchor. */
+@media(min-width:721px){
+  .about-intro{grid-template-columns:minmax(0,1.3fr) minmax(270px,.7fr);gap:clamp(35px,5vw,70px)}
+  .about-portrait{width:min(100%,390px)}
+}
+.nav-links a[aria-current="location"]{color:var(--ink)}
+.nav-links a[aria-current="location"]:after{display:block;content:"";left:50%;right:auto;bottom:5px;width:18px;height:2px;transform:translateX(-50%);border-radius:2px;background:var(--accent)}
