@@ -1,0 +1,29 @@
+# Ranbir Kalia | Portfolio
+
+A static, recruiter-oriented portfolio for projects in applied AI and software engineering. Published through GitHub Pages at https://ranbircgc.github.io/.
+
+## Run locally
+
+No installation, build step, API key, or paid service is required.
+
+```sh
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000/. The site uses local HTML, CSS, JavaScript and fonts. The project examples are explanatory case studies, not hosted model inference. Follow each public repository's README to run the underlying projects.
+
+## Structure
+
+- Home: project highlights, skills and contact.
+- Projects: a filterable collection with source and case-study links.
+- RAG Studio and AI Judge: detailed case studies with honest validation context and limitations.
+- About: education, credentials, skills, leadership and contact.
+- Static 404 page, sitemap, robots file and social preview.
+
+The theme preference is stored locally in the browser. There is no external analytics, tracking pixel, third-party font service or contact-data collection. Reduced-motion preferences disable decorative motion and the cursor halo. Essential content and navigation work with JavaScript disabled.
+
+## Design and quality
+
+Design follows practical accessibility and performance guidance from the [WCAG 2.2 standard](https://www.w3.org/TR/WCAG22/) and [Core Web Vitals](https://web.dev/articles/vitals). Space Grotesk is locally hosted under the included SIL Open Font License in `assets/`.
+
+Only the public portfolio repository is deployed. Models and private project data are not hosted by the portfolio.
