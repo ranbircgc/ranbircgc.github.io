@@ -127,6 +127,6 @@
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
     document.documentElement.classList.add('motion-ready');
     const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('reveal-pending');observer.unobserve(entry.target);}}},{threshold:0.1});
-    document.querySelectorAll('[data-reveal]').forEach(el=>observer.observe(el));
+    document.querySelectorAll('[data-reveal],[data-moment]').forEach(el=>observer.observe(el));
   }
 })();

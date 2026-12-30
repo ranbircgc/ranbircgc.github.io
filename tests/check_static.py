@@ -11,9 +11,12 @@ class Page(HTMLParser):
         self.ids = []
         self.refs = []
         self.tags = {}
+        self.resumes = []
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags[tag] = self.tags.get(tag, 0) + 1
+        if tag == "a" and attrs.get("href", "").endswith("/Ranbir_Kalia_Resume.pdf"):
+            self.resumes.append(attrs)
         if "id" in attrs:
             self.ids.append(attrs["id"])
         for name in ("href", "src"):
@@ -28,6 +31,10 @@ for file in PAGES:
     assert len(set(parser.ids)) == len(parser.ids), file
     for tag in ("h1", "title", "main"):
         assert parser.tags.get(tag) == 1, (file, tag)
+    assert parser.resumes, (file, "missing resume link")
+    for link in parser.resumes:
+        assert link.get("target") == "_blank" and "download" not in link, (file, link)
+        assert {"noopener", "noreferrer"} <= set(link.get("rel", "").split()), (file, link)
     pages[file.resolve()] = parser
 for file, parser in pages.items():
     for ref in parser.refs:
@@ -43,4 +50,4 @@ for file, parser in pages.items():
         assert target.is_file(), (file, ref)
         if url.fragment and target in pages:
             assert unquote(url.fragment) in pages[target].ids, (file, ref)
-print(f"PASS: {len(pages)} HTML pages, structural landmarks, unique IDs, all local references, no long dashes.")
+print(f"PASS: {len(pages)} HTML pages, structural landmarks, unique IDs, all local references, no long dashes, safe PDF new-tab links.")
