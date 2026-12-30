@@ -4,13 +4,22 @@ A static, recruiter-oriented portfolio for projects in applied AI and software e
 
 ## Run locally
 
-No installation, build step, API key, or paid service is required.
+No project dependency installation, build step, API key, or paid service is required. Use a modern browser and [Python 3](https://www.python.org/downloads/) for the local static server.
+
+[Download ZIP](https://github.com/ranbircgc/ranbircgc.github.io/archive/refs/heads/main.zip), extract it, and open a terminal in the extracted `ranbircgc.github.io-main` folder. Alternatively, with Git installed:
 
 ```sh
-python3 -m http.server 8000
+git clone https://github.com/ranbircgc/ranbircgc.github.io.git
+cd ranbircgc.github.io
 ```
 
-Open http://localhost:8000/. The site uses local HTML, CSS, JavaScript and fonts. The project examples are explanatory case studies, not hosted model inference. Follow each public repository's README to run the underlying projects.
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8000/. On Windows, use `py -3 -m http.server 8000 --bind 127.0.0.1` if `python3` is unavailable. Press Ctrl+C to stop the server. Do not double-click the HTML files: root-relative routes and assets require HTTP.
+
+For a local structural and link check, run `python3 tests/check_static.py` (Python 3.9+; on Windows use `py -3 tests/check_static.py`). The site uses local HTML, CSS, JavaScript and fonts. The project examples are explanatory case studies, not hosted model inference. Follow each public repository's README to run the underlying projects.
 
 ## Structure
 
