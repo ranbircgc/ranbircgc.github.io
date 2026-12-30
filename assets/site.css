@@ -439,11 +439,11 @@ html[data-theme="light"] .cinema-signal{color:#5274ad;opacity:.38}
   }
 }
 
-/* One consistent, custom paper-plane pointer, no hover icon swap. The
+/* One consistent, custom Optic center pointer, no hover icon swap. The
    actual cursor stays browser-rendered so the hotspot never lags. */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
-  body{cursor:url("pointer-dart.svg") 4 3,url("pointer-dart.png") 4 3,auto}
-  a[href],button,summary,[role="button"],input[type="button"],input[type="submit"]{cursor:url("pointer-dart.svg") 4 3,url("pointer-dart.png") 4 3,pointer}
+  body{cursor:url("optic-max.svg") 14 14,url("optic-max.png") 14 14,auto}
+  a[href],button,summary,[role="button"],input[type="button"],input[type="submit"]{cursor:url("optic-max.svg") 14 14,url("optic-max.png") 14 14,pointer}
   textarea,input:not([type]),input[type="text"],input[type="email"],input[type="search"],input[type="url"],input[type="password"],[contenteditable="true"],.contact-address{cursor:text}
   a[href] *,button *,summary *,[role="button"] *{cursor:inherit}
   button:disabled,[aria-disabled="true"],input:disabled{cursor:not-allowed}
@@ -618,3 +618,25 @@ html:not(.js):has(#contact:target) .nav-links a[href="/#contact"]::after{content
 @media(max-width:720px){.about-portrait{width:min(100%,330px);justify-self:center;margin:0 auto}.about-portrait-art{padding:0}}
 html[data-theme="dark"] .about-portrait-art::before{inset:3% 0 -2%;background:radial-gradient(ellipse at 51% 62%,#29384b99 0%,#1e2e4144 43%,transparent 74%)}
 html[data-theme="dark"] .about-portrait-crop img{-webkit-mask-image:linear-gradient(#000 0%,#000 77%,#000b 90%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 77%,#000b 90%,transparent 100%)}
+
+/* Decorative focus lock: stable native CSS center hotspot, outer cue only over controls. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .pointer-kinetic{width:44px;height:44px;opacity:0;transition:opacity .16s ease}
+  .pointer-kinetic svg{width:44px;height:44px;overflow:visible;transform-origin:50% 50%;transition:scale .2s cubic-bezier(.2,.7,.35,1)}
+  .pointer-kinetic.is-moving{opacity:0}
+  .pointer-kinetic.is-focus{opacity:.88}
+  .pointer-kinetic.is-focus svg{scale:1;animation:optic-lock .23s cubic-bezier(.2,.7,.35,1) backwards}
+  .pointer-kinetic.is-click{opacity:1}
+  .pointer-kinetic.is-click svg{animation:optic-pulse .34s cubic-bezier(.2,.7,.35,1) both;transform-origin:50% 50%}
+  @keyframes optic-lock{from{scale:1.28;opacity:.1}to{scale:1;opacity:1}}
+  @keyframes optic-pulse{0%{scale:.82;opacity:1}70%{scale:1.25;opacity:.6}100%{scale:1.45;opacity:0}}
+}
+
+/* About's approved photo keeps its artwork, crop and position. A short depth
+   response gives the portrait some life without continuous animation. */
+@media(hover:hover) and (pointer:fine) and (min-width:721px) and (prefers-reduced-motion:no-preference){
+ .about-portrait-crop img{transition:transform .3s cubic-bezier(.2,.7,.35,1)}
+ .about-portrait-art:hover .about-portrait-crop img{transform:translate3d(var(--about-x,0px),calc(-6px + var(--about-y,0px)),0) scale(1.025)}
+ .about-portrait-art::before{transition:transform .38s cubic-bezier(.2,.7,.35,1)}
+ .about-portrait-art:hover::before{transform:translate3d(calc(var(--about-x,0px) * -.45),calc(var(--about-y,0px) * -.45),0) scale(1.12)}
+}

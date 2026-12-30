@@ -89,41 +89,56 @@
     },{passive:true});
     hero.addEventListener('pointerleave',reset);window.addEventListener('blur',reset);motion.addEventListener?.('change',reset);
   }
-  // A tiny kinetic accent follows the same paper-plane cursor, never
-  // replaces it, changes its icon on hover, or obscures the actual hotspot.
+  // About portrait: a short, pointer-driven depth response, never an ongoing loop.
+  const aboutArt=document.querySelector('.about-portrait-art');
+  const aboutMotion=matchMedia('(hover: hover) and (pointer: fine) and (min-width: 721px) and (prefers-reduced-motion: no-preference)');
+  if(aboutArt){
+    let aboutFrame=0,aboutX=0,aboutY=0;
+    const resetAbout=()=>{cancelAnimationFrame(aboutFrame);aboutFrame=0;aboutArt.style.removeProperty('--about-x');aboutArt.style.removeProperty('--about-y')};
+    aboutArt.addEventListener('pointermove',event=>{
+      if(!aboutMotion.matches||event.pointerType!=='mouse'){resetAbout();return;}
+      const rect=aboutArt.getBoundingClientRect();
+      aboutX=Math.max(-1,Math.min(1,(event.clientX-rect.left-rect.width/2)/(rect.width/2)));
+      aboutY=Math.max(-1,Math.min(1,(event.clientY-rect.top-rect.height/2)/(rect.height/2)));
+      if(!aboutFrame)aboutFrame=requestAnimationFrame(()=>{aboutArt.style.setProperty('--about-x',(aboutX*10).toFixed(2)+'px');aboutArt.style.setProperty('--about-y',(aboutY*6).toFixed(2)+'px');aboutFrame=0;});
+    },{passive:true});
+    aboutArt.addEventListener('pointerleave',resetAbout);window.addEventListener('blur',resetAbout);aboutMotion.addEventListener?.('change',resetAbout);
+  }
+  // An optional focus cue accompanies the stable Optic center pointer.
+  // It never replaces the native-rendered cursor or intercepts input.
   const kineticMedia=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)');
   const streak=document.createElement('div');
   streak.className='pointer-kinetic';streak.setAttribute('aria-hidden','true');
-  streak.innerHTML='<svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="m25 25 5 5m1-11 7 1m-19 11 1 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
-  let streakFrame=0,streakTimer=0,streakX=0,streakY=0,streakReady=false,lastCursorTarget=null,lastCursorAllowed=false;
-  const resetStreak=()=>{cancelAnimationFrame(streakFrame);clearTimeout(streakTimer);streakFrame=0;streak.classList.remove('is-moving','is-click')};
+  streak.innerHTML='<svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M3 10V3h7m24 0h7v7m0 24v7h-7m-24 0H3v-7" stroke="#101927" stroke-width="2.45"/><path d="M3 10V3h7m24 0h7v7m0 24v7h-7m-24 0H3v-7" stroke="#dceaff" stroke-width="1.2"/></g></svg>';
+  let streakFrame=0,streakTimer=0,clickFrame=0,clickTimer=0,streakX=0,streakY=0,streakReady=false,lastCursorTarget=null,lastCursorAllowed=false;
+  const resetStreak=()=>{cancelAnimationFrame(streakFrame);cancelAnimationFrame(clickFrame);clearTimeout(streakTimer);clearTimeout(clickTimer);streakFrame=0;clickFrame=0;streak.classList.remove('is-moving','is-click','is-focus')};
   const syncStreak=()=>{if(kineticMedia.matches&&streakReady){if(!streak.isConnected)document.body.append(streak);}else{resetStreak();streak.remove();}};
   // Only draw the accent after a real custom cursor asset has loaded.
   // CSS alone provides the precise native fallback if loading or JS fails.
   const cursorAsset=new Image();const cursorBase=new URL('.',document.querySelector('script[src*="site.js"]')?.src||location.href);
-  cursorAsset.onload=()=>{streakReady=cursorAsset.naturalWidth===32&&cursorAsset.naturalHeight===32;syncStreak()};
-  cursorAsset.onerror=()=>{if(!cursorAsset.src.endsWith('.png'))cursorAsset.src=new URL('pointer-dart.png',cursorBase).href;else{streakReady=false;syncStreak()}};
-  if(kineticMedia.matches)cursorAsset.src=new URL('pointer-dart.svg',cursorBase).href;
+  cursorAsset.onload=()=>{streakReady=cursorAsset.naturalWidth===28&&cursorAsset.naturalHeight===28;syncStreak()};
+  cursorAsset.onerror=()=>{if(!cursorAsset.src.endsWith('.png'))cursorAsset.src=new URL('optic-max.png',cursorBase).href;else{streakReady=false;syncStreak()}};
+  if(kineticMedia.matches)cursorAsset.src=new URL('optic-max.svg',cursorBase).href;
   const cursorAllowsAccent=target=>{
     if(!(target instanceof Element))return false;
     if(target===lastCursorTarget)return lastCursorAllowed;
     lastCursorTarget=target;
     const cursor=getComputedStyle(target).cursor;
-    lastCursorAllowed=cursor.includes('pointer-dart');
+    lastCursorAllowed=cursor.includes('optic-max');
     return lastCursorAllowed;
   };
   window.addEventListener('pointermove',event=>{
     if(!kineticMedia.matches||!streakReady||event.pointerType!=='mouse'||!cursorAllowsAccent(event.target)){resetStreak();return;}
-    streakX=event.clientX-4;streakY=event.clientY-3;
+    streakX=event.clientX-22;streakY=event.clientY-22;
     if(!streakFrame)streakFrame=requestAnimationFrame(()=>{streak.style.transform=`translate3d(${streakX}px,${streakY}px,0)`;streakFrame=0});
-    streak.classList.add('is-moving');clearTimeout(streakTimer);streakTimer=setTimeout(()=>streak.classList.remove('is-moving'),280);
+    streak.classList.toggle('is-focus',Boolean(event.target.closest?.('a[href],button:not(:disabled),summary,[role=button]')));clearTimeout(streakTimer);
   },{passive:true});
   window.addEventListener('pointerdown',event=>{
     if(!kineticMedia.matches||!streakReady||event.pointerType!=='mouse'||!cursorAllowsAccent(event.target))return;
-    streak.classList.remove('is-click');requestAnimationFrame(()=>streak.classList.add('is-click'));
-    setTimeout(()=>streak.classList.remove('is-click'),260);
+    streak.classList.remove('is-click');cancelAnimationFrame(clickFrame);clearTimeout(clickTimer);
+    clickFrame=requestAnimationFrame(()=>{clickFrame=0;streak.classList.add('is-click');clickTimer=setTimeout(()=>streak.classList.remove('is-click'),350)});
   },{passive:true});
-  window.addEventListener('blur',resetStreak);document.documentElement.addEventListener('pointerleave',resetStreak);kineticMedia.addEventListener?.('change',()=>{lastCursorTarget=null;if(kineticMedia.matches&&!cursorAsset.src)cursorAsset.src=new URL('pointer-dart.svg',cursorBase).href;syncStreak()});syncStreak();
+  window.addEventListener('blur',resetStreak);window.addEventListener('scroll',resetStreak,{passive:true});window.addEventListener('keydown',resetStreak);window.addEventListener('pointercancel',resetStreak,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)resetStreak()});document.documentElement.addEventListener('pointerleave',resetStreak);kineticMedia.addEventListener?.('change',()=>{lastCursorTarget=null;if(kineticMedia.matches&&!cursorAsset.src)cursorAsset.src=new URL('optic-max.svg',cursorBase).href;syncStreak()});syncStreak();
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
     document.documentElement.classList.add('motion-ready');
     const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('reveal-pending');observer.unobserve(entry.target);}}},{threshold:0.1});
