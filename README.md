@@ -23,11 +23,13 @@ For a local structural and link check, run `python3 tests/check_static.py` (Pyth
 
 ## Structure
 
-- Home: project highlights, skills and contact.
+- Home: five-view interactive pixel portrait, project highlights, skills and contact.
 - Projects: a filterable collection with source and case-study links.
 - RAG Studio and AI Judge: detailed case studies with honest validation context and limitations.
 - About: education, credentials, skills, leadership and contact.
 - Static 404 page, sitemap, robots file and social preview.
+
+The home pixel portrait uses the original side-profile illustration supplied by Ranbir, a mirrored opposite profile, and three matching AI-assisted illustrated views. The portrait follows pointer position and touch; the direction controls and keyboard work without automatic movement when reduced motion is enabled. No camera or sensor permission is requested.
 
 The theme preference is stored locally in the browser. There is no external analytics, tracking pixel, third-party font service or contact-data collection. Reduced-motion preferences disable decorative motion, portrait depth and cross-document transitions. Essential content and navigation work with JavaScript disabled. A single 28px Optic crosshair is used on fine hover pointers, with a precise center hotspot and the same shape over links. A separate short decorative focus lock appears over interactive controls, and a finite click pulse acknowledges pointer interaction. Editable text and the selectable email address retain native text cursors; disabled controls, reduced-motion, touch and unsupported browsers retain native fallbacks. Static text stays selectable with the same Optic pointer. Every resume link opens the same PDF in a separate tab when the browser supports inline PDF viewing. The browser PDF viewer can save a local copy; browser settings may instead download PDFs. The web Gmail compose link may require sign-in, the mail app link opens the device email client, and a copy control lets visitors use any mail service.
 
