@@ -68,28 +68,32 @@
   toggle.setAttribute("aria-controls","rk-ask-panel");
   const icon=el("img","rk-ask-avatar");
   icon.src="/assets/ask-ranbir-avatar.webp"; icon.alt=""; icon.width=46;icon.height=46;
-  const toggleCopy=el("span","rk-ask-toggle-copy","Ask Ranbir");
-  toggle.append(icon,toggleCopy);
+  const toggleCopy=el("span","rk-ask-toggle-copy");
+  toggleCopy.append(el("strong","","Ask Ranbir"),el("small","","Explore his world"));
+  const toggleArrow=el("span","rk-ask-toggle-arrow");toggleArrow.setAttribute("aria-hidden","true");
+  toggle.append(icon,toggleCopy,toggleArrow);
   const panel=el("section","rk-ask-panel");
   panel.id="rk-ask-panel";panel.hidden=true;panel.setAttribute("aria-labelledby","rk-ask-title");
   const header=el("header","rk-ask-header");
   const headerIcon=icon.cloneNode();headerIcon.className="rk-ask-avatar rk-ask-header-avatar";
   const heading=el("div","rk-ask-heading");
   const title=el("h2","rk-ask-title","Ask Ranbir");title.id="rk-ask-title";
-  heading.append(title,el("span","rk-ask-subtitle","Portfolio guide · local answers"));
+  heading.append(title,el("span","rk-ask-subtitle","Portfolio guide · answers on this device"));
   const close=makeButton("rk-ask-close","×");close.setAttribute("aria-label","Close portfolio guide");
   header.append(headerIcon,heading,close);
   const log=el("div","rk-ask-log");log.setAttribute("role","log");log.setAttribute("tabindex","0");log.setAttribute("aria-live","polite");log.setAttribute("aria-label","Conversation");log.setAttribute("aria-relevant","additions");
-  const initial=el("p","rk-ask-intro","Curious about Ranbir? Ask me about his work, studies, interests or Max. I'm a guide to his approved profile, not Ranbir in person.");
+  const initial=el("div","rk-ask-intro");
+  initial.append(el("span","rk-ask-intro-kicker","A little about Ranbir"),el("p","rk-ask-intro-greeting","Hey, nice to meet you."),el("p","","Curious about his work, studies, hobbies or even his dog Max? I'm his portfolio guide, not Ranbir in person."));
   log.append(initial);
   const suggestions=el("div","rk-ask-suggestions");suggestions.setAttribute("aria-label","Suggested questions");
+  const suggestionLabel=el("p","rk-ask-suggestion-label","Explore a little");
   ["Show me his projects","What are his skills?","What is he studying?","Tell me about Max","What are his interests?"].forEach(q=>{const b=makeButton("rk-ask-chip",q);b.addEventListener("click",()=>submit(q));suggestions.append(b);});
   const form=el("form","rk-ask-form");
   const input=el("input","rk-ask-input");input.type="text";input.maxLength=240;input.placeholder="Ask about Ranbir…";input.setAttribute("aria-label","Your question");input.autocomplete="off";
   const send=el("button","rk-ask-send","Send");send.type="submit";
   form.append(input,send);
   const note=el("p","rk-ask-note","No messages are sent or saved.");
-  panel.append(header,log,suggestions,form,note);
+  panel.append(header,log,suggestionLabel,suggestions,form,note);
   root.append(panel,toggle);document.body.append(root);
   function submit(q){
     const clean=String(q||"").trim().slice(0,240);if(!clean)return;
@@ -99,6 +103,10 @@
     const reply=el("div","rk-ask-answer");reply.append(el("p","",response.text));
     if(response.links?.length){const links=el("div","rk-ask-links");response.links.forEach(({label,href})=>{const a=el("a","",label);a.href=href;links.append(a);});reply.append(links);}
     log.append(ask,reply);while(log.children.length>25)log.children[1].remove();
+    // A brief motion cue acknowledges an actual local response, not an online status.
+    if(typeof window !== "undefined" && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches && typeof headerIcon.animate === "function"){
+      headerIcon.animate([{transform:"rotate(0) scale(1)"},{transform:"rotate(-7deg) scale(1.04)",offset:.38},{transform:"rotate(4deg) scale(1.02)",offset:.7},{transform:"rotate(0) scale(1)"}],{duration:360,easing:"ease-out"});
+    }
     input.value="";log.scrollTop=log.scrollHeight;input.focus({preventScroll:true});
   }
   form.addEventListener("submit",e=>{e.preventDefault();submit(input.value);});

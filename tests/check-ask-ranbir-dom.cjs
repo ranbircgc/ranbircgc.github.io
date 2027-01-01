@@ -17,7 +17,7 @@ vm.runInNewContext(fs.readFileSync('assets/ask-ranbir.js','utf8'),{document:doc}
 const root=doc.body.children[0],panel=root.children[0],toggle=root.children[1];
 assert.equal(panel.hidden,true);assert.equal(toggle.attributes['aria-expanded'],'false');
 toggle.trigger('click');assert.equal(panel.hidden,false);assert.equal(toggle.attributes['aria-expanded'],'true');
-const [header,log,suggestions,form]=panel.children;const [input]=form.children;
+const [header,log,,suggestions,form]=panel.children;const [input]=form.children;
 assert.equal(currentFocus,input);
 for(const chip of suggestions.children){chip.trigger('click');assert.equal(log.children.at(-1).className,'rk-ask-answer');assert.doesNotMatch(log.children.at(-1).children[0].textContent,/don’t have/);}
 input.value='<img src=x onerror=alert(1)>';

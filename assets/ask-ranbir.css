@@ -58,3 +58,44 @@
 }
 
 .rk-ask-log:focus-visible{outline:2px solid var(--focus,#b34319);outline-offset:-3px}
+
+/* Lively but restrained: theme-native brass/teal, pixel portrait, motion only on interaction. */
+.rk-ask{gap:9px}
+.rk-ask-toggle{gap:11px;padding:6px 12px 6px 6px;border-radius:14px;box-shadow:0 8px 30px #0002,0 1px 4px #0001;transition:transform .22s cubic-bezier(.2,.75,.2,1),box-shadow .22s,border-color .22s}
+.rk-ask-toggle:hover,.rk-ask-toggle:focus-visible{transform:translateY(-3px);box-shadow:0 13px 34px #0003;border-color:var(--accent,#075e54)}
+.rk-ask-toggle:active{transform:translateY(0) scale(.98)}
+.rk-ask-toggle-copy{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;text-align:left}
+.rk-ask-toggle-copy strong{font-family:var(--display,system-ui);font-size:15px;letter-spacing:-.02em}
+.rk-ask-toggle-copy small{font-weight:500;font-size:11px;color:var(--muted,#526565)}
+.rk-ask-toggle-arrow{display:grid;place-items:center;color:var(--accent,#075e54);width:20px;transition:transform .22s}
+.rk-ask-toggle-arrow::before{content:"";display:block;width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.rk-ask-toggle:hover .rk-ask-toggle-arrow{transform:translateX(2px)}
+.rk-ask-avatar{border-radius:9px;outline:1px solid color-mix(in srgb,var(--accent,#075e54) 39%,transparent);outline-offset:-1px;transition:transform .28s cubic-bezier(.2,.75,.2,1)}
+.rk-ask-toggle:hover .rk-ask-avatar,.rk-ask-toggle:focus-visible .rk-ask-avatar{transform:rotate(-6deg) scale(1.04)}
+.rk-ask-panel{border-radius:16px;box-shadow:0 22px 75px #0004,0 1px 8px #0001;transform-origin:bottom right}
+.rk-ask-panel:not([hidden]){animation:rk-ask-arrive .26s cubic-bezier(.16,.8,.21,1) both}
+.rk-ask-header{padding:12px 14px;background:linear-gradient(134deg,var(--accent-wash,#dcebe3),var(--card,#fffdf8));position:relative}
+.rk-ask-header:after{content:"";position:absolute;bottom:0;left:14px;width:40px;height:2px;background:var(--accent,#075e54);opacity:.75;border-radius:2px}
+.rk-ask-title{font-size:20px!important}
+.rk-ask-header-avatar{border-radius:9px}
+.rk-ask-close{border-radius:9px;transition:background .18s,border-color .18s,transform .18s}
+.rk-ask-close:hover{background:var(--paper,#f8f5ee);transform:rotate(5deg)}
+.rk-ask-log{background:linear-gradient(180deg,var(--card,#fffdf8),var(--paper,#f8f5ee));gap:12px}
+.rk-ask-intro{position:relative;background:var(--card,#fffdf8);border-radius:3px 13px 13px 13px;padding:13px 14px 14px;box-shadow:0 3px 12px #0001}
+.rk-ask-intro-kicker{font:650 10px/1.4 var(--mono,monospace);text-transform:uppercase;letter-spacing:.06em;color:var(--accent,#075e54)}
+.rk-ask-log .rk-ask-intro-greeting{font:650 19px/1.25 var(--display,system-ui);letter-spacing:-.035em;margin:5px 0 7px}
+.rk-ask-answer{border-radius:3px 12px 12px 12px;background:var(--card,#fffdf8);box-shadow:0 2px 8px #0001;animation:rk-ask-bubble .24s ease-out both}
+.rk-ask-question{border-radius:12px 3px 12px 12px;animation:rk-ask-bubble .18s ease-out both}
+.rk-ask-suggestion-label{margin:0;padding:8px 13px 4px;color:var(--muted,#526565);font:650 10px/1.25 var(--mono,monospace);text-transform:uppercase;letter-spacing:.07em;flex-shrink:0}
+.rk-ask-chip{border-radius:8px;transition:background .18s,border-color .18s,transform .18s}
+.rk-ask-chip:hover{border-color:var(--accent,#075e54);transform:translateY(-1px)}
+.rk-ask-chip:active{transform:scale(.97)}
+.rk-ask-input,.rk-ask-send{border-radius:9px;transition:border-color .18s,background .18s}
+.rk-ask-input:hover{border-color:var(--accent,#075e54)}
+.rk-ask-send{background:var(--accent-wash,#dcebe3)}
+.rk-ask-send:hover{background:var(--paper,#f8f5ee)}
+@keyframes rk-ask-arrive{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes rk-ask-bubble{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:430px){.rk-ask-toggle{gap:8px}.rk-ask-toggle-copy strong{font-size:14px}.rk-ask-toggle-copy small{font-size:10px}}
+@media(max-height:430px){.rk-ask-header{padding:4px 10px}.rk-ask-suggestion-label{display:none}.rk-ask-log .rk-ask-intro-greeting{font-size:16px}.rk-ask-intro{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){.rk-ask *{scroll-behavior:auto!important;animation:none!important;transition:none!important;transform:none!important}}
