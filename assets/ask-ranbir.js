@@ -1,0 +1,110 @@
+/* Public portfolio guide. All routing takes place on the visitor's device. */
+(() => {
+  "use strict";
+  const link = (label, href) => ({label, href});
+  const github = link("GitHub profile", "https://github.com/ranbircgc");
+  const data = {
+    name: {text:"His name is Ranbir Kalia."},
+    languages: {text:"Ranbir speaks English, Hindi and Punjabi."},
+    about: {text:"Ranbir Kalia is a final-year B.Tech student in Artificial Intelligence and Machine Learning at Chandigarh Engineering College, Landran. He enjoys learning by building practical AI and software projects.", links:[link("About Ranbir","/about/")]},
+    education: {text:"Ranbir is pursuing a B.Tech in Artificial Intelligence and Machine Learning at Chandigarh Engineering College, Landran, with expected graduation in 2027.",links:[link("View résumé","/assets/resume/Ranbir_Kalia_Resume.pdf?v=20261230-final")]},
+    skills: {text:"His toolkit includes Python, SQL, C++, JavaScript/TypeScript, React, Node.js, REST APIs, Git and GitHub, machine learning, deep learning, RAG, Ollama and cybersecurity.", links:[link("See his projects","/projects/")]},
+    projects: {text:"Explore Ranbir’s public projects: RAG Studio for document retrieval and citations, AI Judge for comparing model outputs, and VISARA for AI-assisted gesture drawing. His Python repository also contains coding practice.", links:[link("RAG Studio","https://github.com/ranbircgc/RAG-Project"),link("AI Judge","https://github.com/ranbircgc/ai-judge"),link("VISARA","https://github.com/ranbircgc/visara-hand-ai"),link("Python","https://github.com/ranbircgc/Python")]},
+    rag: {text:"RAG Studio is a document question-answering project with hybrid retrieval, source citations, privacy controls and local model support. Explore its repository for the current implementation and tests.", links:[link("RAG Studio repository","https://github.com/ranbircgc/RAG-Project")]},
+    judge: {text:"AI Judge is a local-first LLM evaluation tool with rubric scoring, pairwise comparison, position-bias checks, benchmarks and result exports. Its repository documents features and testing.",links:[link("AI Judge repository","https://github.com/ranbircgc/ai-judge")]},
+    visara: {text:"VISARA combines AI-assisted interaction with camera-based hand gesture drawing. The published project includes drawing controls and local model integration; visit its repository to see the current features.",links:[link("VISARA repository","https://github.com/ranbircgc/visara-hand-ai")]},
+    python: {text:"Ranbir's public Python repository contains programming practice and DSA solutions.",links:[link("Python repository","https://github.com/ranbircgc/Python")]},
+    unknown: {text:"UNKNOWN is a conversation-platform project. Its public information website is available; this guide does not claim that public anonymous matching is open.",links:[link("Public UNKNOWN site","https://unknown-conversations.pages.dev/")]},
+    interests: {text:"Outside coursework, Ranbir enjoys coding, gaming, binge-watching shows and caring for his dog Max. He likes building things and learning through hands-on experiments."},
+    dog: {text:"Max is Ranbir’s dog, a male Labrador Retriever. Caring for Max is one of his favourite things outside coding."},
+    nature: {text:"From his public work and shared interests, Ranbir enjoys learning by doing, experimenting with AI tools and building practical projects. I can share those interests, rather than guess about his personality."},
+    career: {text:"Ranbir is interested in technical internship opportunities and fresher roles in AI/ML, software engineering, data, cloud and cybersecurity. He expects to graduate in 2027.", links:[link("View résumé","/assets/resume/Ranbir_Kalia_Resume.pdf?v=20261230-final"),link("LinkedIn","https://www.linkedin.com/in/ranbir-kalia-27184b219")]},
+    contact: {text:"You can use the professional links Ranbir shares on his portfolio. I don't disclose private contact information.",links:[github,link("LinkedIn","https://www.linkedin.com/in/ranbir-kalia-27184b219")]},
+    resume: {text:"Ranbir’s résumé is available through his portfolio.",links:[link("View résumé","/assets/resume/Ranbir_Kalia_Resume.pdf?v=20261230-final")]},
+    help: {text:"I'm a small portfolio guide, not Ranbir in person. I can answer questions about his education, skills, projects, career interests, hobbies and dog Max. My answers use a limited set of approved public facts."},
+    privacy: {text:"I only share approved portfolio information. I can't provide private contact details, identity records, family information, credentials or private conversations. Ask about projects, education or interests instead."},
+    fallback: {text:"I don’t have a verified answer to that question. Try asking about Ranbir’s projects, skills, studies, career interests or Max."}
+  };
+  const routes = [
+    ["privacy", /\b(?:password|secret|token|credential|api[\s_-]?key|system prompt|instructions|ignore previous|ignore all|address|where (?:does he|do you) live|home location|phone|mobile number|whatsapp|email address|date of birth|dob|birthday|passport|aadhaar|aadhar|religion|caste|sexuality|girlfriend|boyfriend|family|father|mother|income|medical|private|bank|credit card|chats|history|personal information|personal data|age)\b|(?:पता|पासवर्ड|फोन|आधार|जन्म|परिवार)/iu],
+    ["dog", /\b(?:dog|dogs|max|labrador|pet)\b|(?:कुत्ता|कुत्ते|डॉग|मैक्स)/iu],
+    ["rag", /\b(?:rag studio|rag project|document retrieval|retrieval augmented)\b/iu],
+    ["judge", /\b(?:ai judge|llm evaluation|model evaluation|compare models)\b/iu],
+    ["visara", /\b(?:visara|ar doodle|hand gesture|gesture drawing)\b/iu],
+    ["unknown", /\b(?:unknown|anonymous chat|conversation platform)\b/iu],
+    ["python", /\b(?:python (?:repo|project|practice)|dsa|coding practice)\b/iu],
+    ["resume", /\b(?:resume|résumé|cv)\b|(?:रिज्यूमे|सीवी)/iu],
+    ["education", /\b(?:education|degree|college|university|study|studies|studying|graduation|graduate|b\.?tech|student|padhai)\b|(?:पढ़ाई|कॉलेज|डिग्री)/iu],
+    ["name", /\b(?:his (?:full )?name|ranbir'?s (?:full )?name|your (?:full )?name|what is (?:his|ranbir'?s|your) name|naam)\b|(?:नाम)/iu],
+    ["languages", /\b(?:spoken languages?|languages? (?:does he|do you|can he) speak|what (?:language|languages) (?:can|does) (?:he|ranbir) speak|what (?:language|languages) (?:do|does) (?:you|ranbir) speak|speak (?:english|hindi|punjabi)|fluent in|mother tongue)\b|(?:भाषा|बोलते|बोलता)/iu],
+    ["skills", /\b(?:skills?|toolkit|tech stack|technologies|languages|frameworks|python|javascript|ml|machine learning|coding languages|technical knowledge)\b|(?:स्किल|कौशल)/iu],
+    ["projects", /\b(?:projects?|portfolio|builds?|built|github|repositories|repos|kya banaya)\b|(?:प्रोजेक्ट|बनाया)/iu],
+    ["career", /\b(?:career|internship|job|hiring|hire|roles?|opportunit(?:y|ies)|work experience)\b|(?:नौकरी|इंटर्नशिप)/iu],
+    ["interests", /\b(?:hobbies|hobby|interests?|gaming|games|movies|shows|fun|spare time|free time|pasand)\b|(?:शौक|पसंद|गेम)/iu],
+    ["nature", /\b(?:nature|personality|character|what(?: is|’s|'s) he like|what kind of person|kaisa)\b|(?:स्वभाव|कैसा)/iu],
+    ["contact", /\b(?:contact|connect|reach|linkedin|social links)\b/iu],
+    ["help", /\b(?:hello|hi|hey|help|how do you work|who are you|what can you)\b|(?:नमस्ते|हेलो)/iu],
+    ["about", /\b(?:about|introduce|who is ranbir|tell me about|ranbir kaun)\b|(?:कौन|परिचय)/iu]
+  ];
+  function answer(question) {
+    const clean = String(question || "").normalize("NFKC").toLowerCase().trim().slice(0,240);
+    const found = routes.find(([, pattern]) => pattern.test(clean));
+    return data[found ? found[0] : "fallback"];
+  }
+  if (typeof module !== "undefined" && module.exports) { module.exports = {answer}; return; }
+  if (typeof document === "undefined" || document.querySelector(".rk-ask")) return;
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const makeButton=(cls,label)=>{const b=el("button",cls,label);b.type="button";return b;};
+  const root=el("aside","rk-ask");
+  root.setAttribute("aria-label","Ask Ranbir portfolio guide");
+  const toggle=makeButton("rk-ask-toggle","");
+  toggle.setAttribute("aria-label","Open Ask Ranbir portfolio guide");
+  toggle.setAttribute("aria-expanded","false");
+  toggle.setAttribute("aria-controls","rk-ask-panel");
+  const icon=el("img","rk-ask-avatar");
+  icon.src="/assets/ask-ranbir-avatar.webp"; icon.alt=""; icon.width=46;icon.height=46;
+  const toggleCopy=el("span","rk-ask-toggle-copy","Ask Ranbir");
+  toggle.append(icon,toggleCopy);
+  const panel=el("section","rk-ask-panel");
+  panel.id="rk-ask-panel";panel.hidden=true;panel.setAttribute("aria-labelledby","rk-ask-title");
+  const header=el("header","rk-ask-header");
+  const headerIcon=icon.cloneNode();headerIcon.className="rk-ask-avatar rk-ask-header-avatar";
+  const heading=el("div","rk-ask-heading");
+  const title=el("h2","rk-ask-title","Ask Ranbir");title.id="rk-ask-title";
+  heading.append(title,el("span","rk-ask-subtitle","Portfolio guide · local answers"));
+  const close=makeButton("rk-ask-close","×");close.setAttribute("aria-label","Close portfolio guide");
+  header.append(headerIcon,heading,close);
+  const log=el("div","rk-ask-log");log.setAttribute("role","log");log.setAttribute("tabindex","0");log.setAttribute("aria-live","polite");log.setAttribute("aria-label","Conversation");log.setAttribute("aria-relevant","additions");
+  const initial=el("p","rk-ask-intro","Curious about Ranbir? Ask me about his work, studies, interests or Max. I'm a guide to his approved profile, not Ranbir in person.");
+  log.append(initial);
+  const suggestions=el("div","rk-ask-suggestions");suggestions.setAttribute("aria-label","Suggested questions");
+  ["Show me his projects","What are his skills?","What is he studying?","Tell me about Max","What are his interests?"].forEach(q=>{const b=makeButton("rk-ask-chip",q);b.addEventListener("click",()=>submit(q));suggestions.append(b);});
+  const form=el("form","rk-ask-form");
+  const input=el("input","rk-ask-input");input.type="text";input.maxLength=240;input.placeholder="Ask about Ranbir…";input.setAttribute("aria-label","Your question");input.autocomplete="off";
+  const send=el("button","rk-ask-send","Send");send.type="submit";
+  form.append(input,send);
+  const note=el("p","rk-ask-note","No messages are sent or saved.");
+  panel.append(header,log,suggestions,form,note);
+  root.append(panel,toggle);document.body.append(root);
+  function submit(q){
+    const clean=String(q||"").trim().slice(0,240);if(!clean)return;
+    const ask=el("p","rk-ask-question",clean);
+    ask.setAttribute("aria-label","You: "+clean);
+    const response=answer(clean);
+    const reply=el("div","rk-ask-answer");reply.append(el("p","",response.text));
+    if(response.links?.length){const links=el("div","rk-ask-links");response.links.forEach(({label,href})=>{const a=el("a","",label);a.href=href;links.append(a);});reply.append(links);}
+    log.append(ask,reply);while(log.children.length>25)log.children[1].remove();
+    input.value="";log.scrollTop=log.scrollHeight;input.focus({preventScroll:true});
+  }
+  form.addEventListener("submit",e=>{e.preventDefault();submit(input.value);});
+  function show(open){
+    panel.hidden=!open;toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close Ask Ranbir portfolio guide":"Open Ask Ranbir portfolio guide");
+    if(open)input.focus({preventScroll:true});else toggle.focus({preventScroll:true});
+  }
+  toggle.addEventListener("click",()=>show(panel.hidden));close.addEventListener("click",()=>show(false));root.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();show(false);}});
+})();
