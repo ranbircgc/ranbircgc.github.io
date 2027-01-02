@@ -1,6 +1,10 @@
 const assert = require("node:assert/strict");
 const {answer}=require("../assets/ask-ranbir.js");
 const cases=[
+["Tell me about Mental Health Buddy","rebuilt private, rule-based wellbeing prototype"],
+["Tell me about Pause app","original source was not recovered"],
+["Pause wellbeing","without accounts, APIs or an LLM"],
+["Mental Health Buddy and his private medical details","can't provide"],
 ["Show me his projects","RAG Studio"],
 ["What are his skills?","Python"],
 ["What is he studying?","B.Tech"],
