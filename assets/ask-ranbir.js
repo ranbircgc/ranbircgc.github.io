@@ -68,62 +68,13 @@
   toggle.setAttribute("aria-controls","rk-ask-panel");
   const icon=el("img","rk-ask-avatar");
   icon.src="/assets/ask-ranbir-avatar.webp"; icon.alt=""; icon.width=46;icon.height=46;
-  // Original, self-contained illustration inspired only by the approved public avatar.
-  // The SVG is decorative, has no backdrop, and contains no external resources.
-  const svg=(tag,attrs,parent)=>{
-    const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
-    for(const [name,value] of Object.entries(attrs))node.setAttribute(name,String(value));
-    if(parent)parent.append(node);
-    return node;
-  };
-  const character=svg("svg",{class:"rk-ask-character",viewBox:"0 0 124 144",width:124,height:144,"aria-hidden":"true",focusable:"false"});
-  const draw=(parent,d,fill,stroke="none",sw=1)=>svg("path",{d,fill,stroke,"stroke-width":sw,"stroke-linejoin":"round","stroke-linecap":"round"},parent);
-  const oval=(parent,cx,cy,rx,ry,fill)=>svg("ellipse",{cx,cy,rx,ry,fill},parent);
-  const body=svg("g",{class:"rk-ask-character-body"},character);
-  const outline="#362a2c", hair="#30252a", skin="#da9d77", shade="#b97558", ink="#3a2a2b";
-  // The legs sit forward, while the torso settles above them.
-  draw(body,"M44 98 Q36 99 30 109 L22 121 Q21 128 32 132 L51 131 Q60 130 60 123 L64 113 73 123 Q78 132 88 132 L106 127 Q113 123 107 115 L94 102 Q82 94 68 97Z","#303b4b",outline,2.1);
-  draw(body,"M34 107 Q44 102 53 106 L67 117 77 129 70 133 51 124 41 117 33 125 25 121Z","#46566a");
-  draw(body,"M81 104 Q92 108 99 119 L105 125 91 129 Q86 120 73 117Z","#263344");
-  draw(body,"M24 120 Q32 118 41 124 L50 129 Q54 133 48 136 L18 136 Q13 136 15 130Z","#f2e7d9",outline,2);
-  draw(body,"M16 132 Q31 133 49 132 L48 136 18 136 Q14 136 16 132Z","#b6ac9f");
-  draw(body,"M88 125 Q98 119 107 123 L116 130 Q119 135 112 137 L86 136 Q78 135 82 130Z","#f2e7d9",outline,2);
-  draw(body,"M84 133 L115 133 Q116 137 111 137 L87 136Z","#b6ac9f");
-  draw(body,"M24 126 L32 128 M30 123 L38 126 M94 126 L103 128 M99 123 L108 126","none","#8c827b",1.4);
-  // Hoodie, neck and shoulders; expressive solid illustration, not a panel.
-  draw(body,"M53 63 Q40 66 36 78 L32 100 Q33 109 47 112 L79 112 Q91 110 92 98 L88 78 Q85 67 71 64Z","#544047",outline,2.1);
-  draw(body,"M41 75 Q48 69 53 70 L57 92 61 106 45 109 Q36 107 36 99Z","#695057");
-  draw(body,"M73 69 Q85 72 88 84 L90 100 Q89 109 79 111 L70 109 67 87Z","#3d3038");
-  draw(body,"M54 56 L54 69 Q62 77 70 69 L71 56Z",skin,outline,1.7);
-  draw(body,"M54 64 Q63 70 70 63 L70 68 Q62 73 55 68Z",shade);
-  draw(body,"M47 68 Q50 63 53 67 L62 77 54 86 43 74Z","#a38278",outline,1.4);
-  draw(body,"M77 68 Q72 64 70 67 L62 77 70 86 81 75Z","#8c6c67",outline,1.4);
-  draw(body,"M62 78 L62 109 M54 80 L52 91 M70 80 L72 91","none","#c9aaa1",1.5);
-  draw(body,"M47 99 Q62 96 77 99 L75 106 49 106Z","#44333b",outline,1.2);
-  // The right arm rests at the knee; a small approach/focus cue lifts it.
-  const wave=svg("g",{class:"rk-ask-character-wave"},body);
-  draw(wave,"M83 76 Q91 78 95 87 L101 99 Q101 103 96 106 Q92 107 89 101 L82 91 Q78 88 79 82Z","#544047",outline,2);
-  draw(wave,"M96 98 Q103 95 106 100 L108 104 Q110 109 106 111 L98 110 Q93 107 94 103Z",skin,outline,1.5);
-  draw(wave,"M101 103 L106 104","none",shade,1.2);
-  draw(body,"M39 76 Q32 77 28 88 L25 100 Q25 105 31 108 L40 110 43 101 36 98 41 91Z","#695057",outline,2);
-  draw(body,"M39 100 Q45 98 49 102 L51 106 Q51 109 47 111 L39 111 Q35 110 35 105Z",skin,outline,1.5);
-  // Head and face, with swept brown hair and beard from the public portrait.
-  const head=svg("g",{class:"rk-ask-character-head"},body);
-  oval(head,37,42,5,8,skin);oval(head,87,42,5,8,skin);
-  draw(head,"M38 25 Q42 12 63 12 Q83 13 88 28 L86 49 Q82 60 74 67 Q64 73 53 68 Q42 63 38 51Z",skin,outline,2.2);
-  draw(head,"M42 46 Q45 58 54 63 Q62 67 70 65 Q79 62 84 51 L82 59 Q75 70 63 70 Q48 68 42 58Z","#bb795d");
-  draw(head,"M39 47 Q32 38 34 26 Q34 15 46 10 Q53 3 66 7 Q77 2 88 13 Q96 22 91 37 L86 45 82 28 Q76 27 72 19 Q64 29 52 27 Q47 31 43 28 L42 44Z",hair,outline,2.1);
-  draw(head,"M39 25 Q40 14 53 11 Q63 8 76 12 M45 21 Q56 18 62 13 M56 22 Q69 19 74 13 M78 16 Q87 18 88 28","none","#60464b",1.8);
-  draw(head,"M46 34 Q52 30 57 34 M69 34 Q75 31 80 35","none",ink,2.3);
-  const eyes=svg("g",{class:"rk-ask-character-eyes"},head);
-  oval(eyes,52,40,4.1,3.8,"#f9eee6");oval(eyes,74,40,4.1,3.8,"#f9eee6");
-  oval(eyes,53,40,2.7,3.3,ink);oval(eyes,73,40,2.7,3.3,ink);
-  oval(eyes,54,39,0.9,0.9,"#fff");oval(eyes,74,39,0.9,0.9,"#fff");
-  draw(head,"M62 42 L59 49 Q63 51 66 48","none","#a65f4c",1.6);
-  draw(head,"M46 51 Q49 59 55 61 L60 61 Q63 64 67 61 L73 61 Q79 57 80 51 L79 60 Q74 67 63 67 Q52 67 47 59Z","#6b4844");
-  draw(head,"M55 55 Q59 52 63 54 Q67 52 71 55","none",ink,2.3);
-  draw(head,"M58 57 Q63 60 68 57","none","#893f3b",1.7);
-  oval(head,46,48,2.8,1.5,"#d58a76");oval(head,80,48,2.8,1.5,"#d58a76");
+  // Exact approved half-body pixel-art portrait, losslessly encoded with transparency.
+  // Decorative; the button provides all accessible naming and interaction.
+  const character=el("img","rk-ask-character rk-ask-portrait");
+  character.src="/assets/ask-ranbir-halfbody.webp?v=20270102-pixel1";
+  character.alt="";character.width=1216;character.height=1293;
+  character.setAttribute("aria-hidden","true");
+  character.draggable=false;
   toggle.append(character);
   const panel=el("section","rk-ask-panel");
   panel.id="rk-ask-panel";panel.hidden=true;panel.setAttribute("aria-labelledby","rk-ask-title");

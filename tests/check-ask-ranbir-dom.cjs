@@ -17,9 +17,11 @@ const doc={createElement:t=>new Node(t),createElementNS:(ns,t)=>{assert.equal(ns
 vm.runInNewContext(fs.readFileSync('assets/ask-ranbir.js','utf8'),{document:doc});
 const root=doc.body.children[0],panel=root.children[0],toggle=root.children[1];
 assert.equal(panel.hidden,true);assert.equal(toggle.attributes['aria-expanded'],'false');
-assert.equal(toggle.children[0].tagName,'svg');
+assert.equal(toggle.children[0].tagName,'img');
+assert.equal(toggle.children[0].src,'/assets/ask-ranbir-halfbody.webp?v=20270102-pixel1');
+assert.equal(toggle.children[0].alt,'');
+assert.equal(toggle.children[0].width,1216);assert.equal(toggle.children[0].height,1293);
 assert.equal(toggle.children[0].attributes['aria-hidden'],'true');
-assert.equal(toggle.children[0].attributes.focusable,'false');
 assert.equal(toggle.children.length,1);assert.equal(toggle.attributes['aria-label'],'Open Ask Ranbir portfolio guide');
 assert.equal(toggle.attributes['data-near'],'false');
 doc.listeners.pointermove({pointerType:'mouse',clientX:850,clientY:580});
