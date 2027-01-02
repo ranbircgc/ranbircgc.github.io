@@ -22,6 +22,12 @@ assert.equal(toggle.children[0].src,'/assets/ask-ranbir-halfbody.webp?v=20270102
 assert.equal(toggle.children[0].alt,'');
 assert.equal(toggle.children[0].width,1216);assert.equal(toggle.children[0].height,1293);
 assert.equal(toggle.children[0].attributes['aria-hidden'],'true');
+const motion=root.children[2];
+assert.equal(root.attributes['data-motion-paused'],'false');
+assert.equal(motion.attributes['aria-label'],'Pause avatar animation');
+motion.trigger('click');assert.equal(root.attributes['data-motion-paused'],'true');
+assert.equal(motion.attributes['aria-label'],'Resume avatar animation');
+motion.trigger('click');assert.equal(root.attributes['data-motion-paused'],'false');
 assert.equal(toggle.children.length,1);assert.equal(toggle.attributes['aria-label'],'Open Ask Ranbir portfolio guide');
 assert.equal(toggle.attributes['data-near'],'false');
 doc.listeners.pointermove({pointerType:'mouse',clientX:850,clientY:580});

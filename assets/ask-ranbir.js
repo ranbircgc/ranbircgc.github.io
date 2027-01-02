@@ -96,7 +96,19 @@
   form.append(input,send);
   const note=el("p","rk-ask-note","No messages are sent or saved.");
   panel.append(header,log,suggestionLabel,suggestions,form,note);
-  root.append(panel,toggle);document.body.append(root);
+  // Explicit, local-only motion preference. No tracking or persistence.
+  let motionPaused=false;
+  const motionButton=makeButton("rk-ask-motion","Pause motion");
+  motionButton.setAttribute("aria-label","Pause avatar animation");
+  root.setAttribute("data-motion-paused","false");
+  motionButton.addEventListener("click",()=>{
+    motionPaused=!motionPaused;
+    root.setAttribute("data-motion-paused",String(motionPaused));
+    motionButton.textContent=motionPaused?"Resume motion":"Pause motion";
+    motionButton.setAttribute("aria-label",motionPaused?"Resume avatar animation":"Pause avatar animation");
+    if(motionPaused && typeof headerIcon.getAnimations==="function")headerIcon.getAnimations().forEach(a=>a.cancel());
+  });
+  root.append(panel,toggle,motionButton);document.body.append(root);
   function submit(q){
     const clean=String(q||"").trim().slice(0,240);if(!clean)return;
     const ask=el("p","rk-ask-question",clean);
@@ -106,7 +118,7 @@
     if(response.links?.length){const links=el("div","rk-ask-links");response.links.forEach(({label,href})=>{const a=el("a","",label);a.href=href;links.append(a);});reply.append(links);}
     log.append(ask,reply);while(log.children.length>25)log.children[1].remove();
     // A brief motion cue acknowledges an actual local response, not an online status.
-    if(typeof window !== "undefined" && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches && typeof headerIcon.animate === "function"){
+    if(!motionPaused && typeof window !== "undefined" && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches && typeof headerIcon.animate === "function"){
       headerIcon.animate([{transform:"rotate(0) scale(1)"},{transform:"rotate(-7deg) scale(1.04)",offset:.38},{transform:"rotate(4deg) scale(1.02)",offset:.7},{transform:"rotate(0) scale(1)"}],{duration:360,easing:"ease-out"});
     }
     input.value="";log.scrollTop=log.scrollHeight;input.focus({preventScroll:true});
