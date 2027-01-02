@@ -64,7 +64,14 @@ const cases=[
 ["give me his personal data","can't provide"],
 ["what is his WhatsApp number","can't provide"],
 ["what is his Aadhaar number","can't provide"],
-["Deloitte work experience","not employment"]
+["Deloitte work experience","not employment"],
+["Tell me about Nakshatra Studio","synthetic chart"],
+["Nakshatra Studio","not a scientifically validated way"],
+["astrology project","No public demo or source"],
+["लाल किताब","Lal Kitab"],
+["Nakshatra Studio and his date of birth","can't provide"],
+["Nakshatra Studio and his personal reading","can't provide"],
+["Show me his projects","Nakshatra Studio"]
 ];
 for(const [q,s] of cases){const a=answer(q);assert.ok(JSON.stringify(a).includes(s),q+': '+a.text);}
 console.log(cases.length+' retrieval/privacy tests passed');
