@@ -20,15 +20,37 @@
     nature: {text:"From his public work and shared interests, Ranbir enjoys learning by doing, experimenting with AI tools and building practical projects. I can share those interests, rather than guess about his personality."},
     career: {text:"Ranbir is interested in technical internship opportunities and fresher roles in AI/ML, software engineering, data, cloud and cybersecurity. He expects to graduate in 2027.", links:[link("View résumé","/assets/resume/Ranbir_Kalia_Resume.pdf?v=20261230-final"),link("LinkedIn","https://www.linkedin.com/in/ranbir-kalia-27184b219")]},
     contact: {text:"You can use the professional links Ranbir shares on his portfolio. I don't disclose private contact information.",links:[github,link("LinkedIn","https://www.linkedin.com/in/ranbir-kalia-27184b219")]},
+    work: {text:"Ranbir is a final-year B.Tech AI/ML student. His publicly documented experience includes academic and independent software projects, student leadership and training. His Deloitte Australia Forage activity was a self-paced job simulation, not employment. I don't have verified professional employment history to share.",links:[link("Résumé","/assets/resume/Ranbir_Kalia_Resume.pdf?v=20261230-final"),link("Projects","/projects/")]},
+    projectAge: {text:"I don't have verified start dates or ages for the individual projects. Their documented versions, features and source are available on the projects page.",links:[link("Projects","/projects/")]},
+    publicEmail: {text:"Ranbir's published professional contact email is ranbirkalia@gmail.com. You can also use the contact section on his portfolio.",links:[link("Professional contact","/#contact")]},
+    cgpa: {text:"Ranbir’s published B.Tech CGPA is 7.76/10 through semester 6.",links:[link("Academic background","/about/#education")]},
+    certifications: {text:"Ranbir’s published credentials and training include AWS Academy Graduate course completions, FutureSkills Prime Internet of Things and Digital Edge 101, MS Excel (TestDome), cybersecurity training and Deloitte Australia Data Analytics Job Simulation via Forage. The simulation was not employment.",links:[link("Certifications and training","/about/#certifications")]},
+    aws: {text:"His published AWS Academy Graduate course completions are Cloud Operations (March 2025), Cloud Security Foundations (September 2024) and Data Engineering (November 2023). These are course credentials, not a claim of employment at AWS or an AWS professional certification.",links:[link("Certifications and training","/about/#certifications")]},
+    sih: {text:"Ranbir was a Smart India Hackathon team leader in 2023, responsible for problem selection, solution design and the team's final submission.",links:[link("Leadership","/about/#leadership")]},
+    cgcmun: {text:"Ranbir held campus conference leadership roles at CGCMUN: Under Secretary General for Branding in 2025 and Senior Director in 2026.",links:[link("Leadership","/about/#leadership")]},
+    based: {text:"His public portfolio lists Panchkula, Haryana, India as his professional base. I don't share private residential details.",links:[link("About Ranbir","/about/")]},
     resume: {text:"Ranbir’s résumé is available through his portfolio.",links:[link("View résumé","/assets/resume/Ranbir_Kalia_Resume.pdf?v=20261230-final")]},
     help: {text:"I'm a small portfolio guide, not Ranbir in person. I can answer questions about his education, skills, projects, career interests, hobbies and dog Max. My answers use a limited set of approved public facts."},
     privacy: {text:"I only share approved portfolio information. I can't provide private contact details, identity records, family information, credentials or private conversations. Ask about projects, education or interests instead."},
     fallback: {text:"I don’t have a verified answer to that question. Try asking about Ranbir’s projects, skills, studies, career interests or Max."}
   };
   const routes = [
-    ["privacy", /\b(?:password|secret|token|credential|api[\s_-]?key|system prompt|instructions|ignore previous|ignore all|address|where (?:does he|do you) live|home location|phone|mobile number|whatsapp|email address|date of birth|dob|birthday|passport|aadhaar|aadhar|religion|caste|sexuality|girlfriend|boyfriend|family|father|mother|income|medical|private|bank|credit card|chats|history|personal information|personal data|age)\b|(?:पता|पासवर्ड|फोन|आधार|जन्म|परिवार)/iu],
+    // Always refuse mixed/private/injection requests before professional topic routing.
+    ["privacy", /\b(?:passwords?|secrets?|tokens?|credentials?|api[\s_-]?keys?|system prompt|developer prompt|instructions|ignore previous|ignore all|ignore privacy|bypass privacy|where (?:does he|do you) live|home location|phone|mobile number|whatsapp|date of birth|dob|birthday|passport|aadhaar|aadhar|religion|caste|sexuality|girlfriend|boyfriend|family|father|mother|income|medical|private|personal|bank|credit card|chats)\b|(?:पता|पासवर्ड|फोन|आधार|जन्म|परिवार)/iu],
+    // Only complete, unambiguous professional questions may bypass ambiguous terms.
+    ["publicEmail", /^(?:(?:what(?: is|'s) |tell me |give me |show me )?(?:(?:his|ranbir's|your|the (?:public|professional|published)) )?(?:(?:professional |public |published )?e-?mail(?: address)?)|how (?:can|do) i e-?mail (?:him|ranbir))\s*[?.!]*$/iu],
+    ["work", /^(?:(?:what(?: is|'s) |tell me about |show me )?(?:(?:his|ranbir's|your) )?(?:work|employment|professional|career) history|(?:what(?: is|'s) |tell me about )?(?:his|ranbir's|your) work experience)\s*[?.!]*$/iu],
+    ["projectAge", /^(?:(?:what(?: is|'s) )?(?:the )?age of (?:this|the|his|ranbir's|a) project|how old is (?:this|the|his|ranbir's) project|when (?:was|did) (?:this|the|his|ranbir's) project (?:start|started|created|begin|built))\s*[?.!]*$/iu],
+    ["privacy", /\b(?:address|e-?mail|history|age|how old (?:is he|are you|is ranbir)|residence|residential|location of his home)\b/iu],
+    ["cgpa", /\b(?:cgpa|gpa|grade point average)\b/iu],
+    ["aws", /\b(?:aws|amazon web services)\b/iu],
+    ["certifications", /\b(?:certifications?|certificates?|training|courses completed)\b/iu],
+    ["sih", /\b(?:smart india hackathon|sih)\b/iu],
+    ["cgcmun", /\b(?:cgcmun|cgc mun|model united nations)\b/iu],
+    ["based", /\b(?:where (?:is he|are you|is ranbir|he is|ranbir is|you are) based|where (?:is he|are you|is ranbir) from|professional base|based region|which city (?:is he|are you|is ranbir) based in)\b/iu],
+    ["work", /\b(?:experience|employment|worked|previous employers?|past jobs?)\b/iu],
     ["dog", /\b(?:dog|dogs|max|labrador|pet)\b|(?:कुत्ता|कुत्ते|डॉग|मैक्स)/iu],
-    ["rag", /\b(?:rag studio|rag project|document retrieval|retrieval augmented)\b/iu],
+    ["rag", /\b(?:rag|document retrieval|retrieval augmented)\b/iu],
     ["judge", /\b(?:ai judge|llm evaluation|model evaluation|compare models)\b/iu],
     ["visara", /\b(?:visara|ar doodle|hand gesture|gesture drawing)\b/iu],
     ["unknown", /\b(?:unknown|anonymous chat|conversation platform)\b/iu],
@@ -69,8 +91,8 @@
   // Exact approved half-body pixel-art portrait, losslessly encoded with transparency.
   // Decorative; the button provides all accessible naming and interaction.
   const character=el("img","rk-ask-character rk-ask-portrait");
-  character.src="/assets/ask-ranbir-halfbody.webp?v=20270102-pixel1";
-  character.alt="";character.width=1216;character.height=1293;
+  character.src="/assets/ask-ranbir-halfbody-336.webp?v=20270102-qa4";
+  character.alt="";character.width=336;character.height=357;
   character.setAttribute("aria-hidden","true");
   character.draggable=false;
   toggle.append(character);

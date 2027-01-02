@@ -164,3 +164,15 @@
   .rk-ask-character{animation:none!important;transform:none!important;translate:none!important;scale:none!important;transition:none!important}
   .rk-ask-motion{display:none!important}
 }
+
+/* Landscape/short viewports: prioritize a readable conversation and input.
+   Suggestions remain available at taller heights; all questions can still be typed. */
+@media(max-height:360px) and (orientation:landscape){
+  .rk-ask-suggestions{display:none}
+  .rk-ask-log{min-height:70px}
+}
+/* On keyboard-height / landscape screens show the panel without a translated
+   entrance: no intermediate frame may drop below the viewport. */
+@media(max-height:430px){
+  .rk-ask-panel:not([hidden]){animation:none;transform:none}
+}

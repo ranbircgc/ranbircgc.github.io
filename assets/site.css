@@ -640,3 +640,21 @@ html[data-theme="dark"] .about-portrait-crop img{-webkit-mask-image:linear-gradi
  .about-portrait-art::before{transition:transform .38s cubic-bezier(.2,.7,.35,1)}
  .about-portrait-art:hover::before{transform:translate3d(calc(var(--about-x,0px) * -.45),calc(var(--about-y,0px) * -.45),0) scale(1.12)}
 }
+
+/* QA: preserve access to footer actions with the fixed edge avatar. The extra
+   scrollable clearance exists only when the widget is present. */
+html.js{scroll-padding-bottom:150px}
+body:has(.rk-ask) .site-footer{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+.site-header .brand{min-height:44px}
+.case-sidebar dd a,.case-screenshot figcaption a{display:inline-flex;align-items:center;min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+  /* The former .74 opacity washed out real text on light paper to #7d8a9b.
+     Keep the reveal translation but render actual text at full contrast. */
+  html:not([data-theme="dark"]).motion-ready [data-reveal]:not(.reveal-pending){opacity:1}
+  html:not([data-theme="dark"]).js .reveal-pending,
+  html:not([data-theme="dark"]).js .reveal-pending .card-info,
+  html:not([data-theme="dark"]).motion-ready .reveal-pending{animation-name:rk-readable-rise}
+  html:not([data-theme="dark"]).js .reveal-pending .project-preview{animation-name:rk-readable-preview}
+  @keyframes rk-readable-rise{from{opacity:1;translate:0 16px}to{opacity:1;translate:0 0}}
+  @keyframes rk-readable-preview{from{opacity:1;translate:0 18px;scale:.975}to{opacity:1;translate:0 0;scale:1}}
+}
