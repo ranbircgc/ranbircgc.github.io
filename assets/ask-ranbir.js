@@ -66,8 +66,6 @@
   toggle.setAttribute("aria-label","Open Ask Ranbir portfolio guide");
   toggle.setAttribute("aria-expanded","false");
   toggle.setAttribute("aria-controls","rk-ask-panel");
-  const icon=el("img","rk-ask-avatar");
-  icon.src="/assets/ask-ranbir-avatar.webp"; icon.alt=""; icon.width=46;icon.height=46;
   // Exact approved half-body pixel-art portrait, losslessly encoded with transparency.
   // Decorative; the button provides all accessible naming and interaction.
   const character=el("img","rk-ask-character rk-ask-portrait");
@@ -79,7 +77,7 @@
   const panel=el("section","rk-ask-panel");
   panel.id="rk-ask-panel";panel.hidden=true;panel.setAttribute("aria-labelledby","rk-ask-title");
   const header=el("header","rk-ask-header");
-  const headerIcon=icon.cloneNode();headerIcon.className="rk-ask-avatar rk-ask-header-avatar";
+  const headerIcon=character.cloneNode();headerIcon.className="rk-ask-header-avatar";headerIcon.setAttribute("aria-hidden","true");headerIcon.draggable=false;
   const heading=el("div","rk-ask-heading");
   const title=el("h2","rk-ask-title","Ask Ranbir");title.id="rk-ask-title";
   heading.append(title,el("span","rk-ask-subtitle","Portfolio guide · answers on this device"));

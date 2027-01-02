@@ -38,6 +38,9 @@ toggle.trigger('click');assert.equal(panel.hidden,false);assert.equal(toggle.att
 doc.listeners.pointermove({pointerType:'mouse',clientX:900,clientY:650});assert.equal(toggle.attributes['data-near'],'false');
 const [header,log,,suggestions,form]=panel.children;const [input]=form.children;
 assert.equal(currentFocus,input);
+assert.equal(header.children[0].src,toggle.children[0].src);
+assert.equal(header.children[0].alt,'');
+assert.equal(header.children[0].attributes['aria-hidden'],'true');
 for(const chip of suggestions.children){chip.trigger('click');assert.equal(log.children.at(-1).className,'rk-ask-answer');assert.doesNotMatch(log.children.at(-1).children[0].textContent,/don’t have/);}
 input.value='<img src=x onerror=alert(1)>';
 let prevented=false;form.trigger('submit',{preventDefault(){prevented=true;}});

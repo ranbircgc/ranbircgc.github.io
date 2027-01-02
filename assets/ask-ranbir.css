@@ -101,41 +101,47 @@
 @media(prefers-reduced-motion:reduce){.rk-ask *{scroll-behavior:auto!important;animation:none!important;transition:none!important;transform:none!important}}
 
 
-/* Approved pixel-art cutout, directly on the page. No launcher card or backdrop. */
-.rk-ask{gap:9px}
+/* The same approved portrait peeks out from the viewport edge.
+   Crop only the small excess torso below that edge; no floating gap or separate card. */
+.rk-ask{gap:9px;bottom:0}
 .rk-ask .rk-ask-toggle{
-  display:grid;place-items:center;
-  width:104px;min-height:44px;margin:0;padding:0;border:0;background:none;
-  box-shadow:none;border-radius:5px;color:var(--ink,#142b2d);transform:none;
+  display:grid;place-items:start center;overflow:hidden;
+  width:104px;height:96px;min-height:44px;margin:0;padding:0;border:0;background:none;
+  box-shadow:none;border-radius:0;color:var(--ink,#142b2d);transform:none;
   transition:none;cursor:pointer;isolation:isolate
 }
 .rk-ask .rk-ask-toggle:hover,.rk-ask .rk-ask-toggle:focus-visible,.rk-ask .rk-ask-toggle:active{
   border:0;background:none;box-shadow:none;transform:none
 }
-.rk-ask .rk-ask-toggle:focus-visible{outline:3px solid var(--focus,#b34319);outline-offset:4px}
+.rk-ask .rk-ask-toggle:focus-visible{outline:3px solid var(--focus,#b34319);outline-offset:-3px}
 .rk-ask-character{
   display:block;width:100px;height:auto;max-width:100%;pointer-events:none;
   background:none;border:0;border-radius:0;box-shadow:none;outline:none;
-  transform-origin:50% 82%;image-rendering:auto;
-  animation:rk-portrait-float 3.8s ease-in-out 1;transition:transform .24s ease-out
+  transform-origin:50% 100%;image-rendering:auto;
+  animation:rk-portrait-rise .65s cubic-bezier(.18,.82,.28,1) 1 both;transition:transform .24s ease-out
 }
 .rk-ask-toggle[aria-expanded="false"][data-near="true"] .rk-ask-character,
 .rk-ask-toggle[aria-expanded="false"]:focus-visible .rk-ask-character{
-  transform:translateY(-4px) rotate(-2deg) scale(1.035)
+  transform:scale(1.045)
 }
 .rk-ask-toggle[aria-expanded="true"] .rk-ask-character{
   animation:none!important;transform:none!important;translate:none!important;transition:none!important
 }
-@keyframes rk-portrait-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
-.rk-ask-panel{height:min(540px,calc(100dvh - 150px));max-height:calc(100vh - 150px)}
+@keyframes rk-portrait-rise{from{translate:0 100%}to{translate:0 0}}
+.rk-ask-header-avatar{
+  flex:0 0 44px;width:44px;height:44px;object-fit:cover;object-position:center top;
+  border:0;outline:none;background:none;border-radius:0
+}
+.rk-ask-panel{height:min(540px,calc(100dvh - 126px));max-height:calc(100vh - 126px)}
 @media(max-width:430px){
-  .rk-ask .rk-ask-toggle{width:84px}
+  .rk-ask .rk-ask-toggle{width:84px;height:78px}
   .rk-ask-character{width:82px}
-  .rk-ask-panel{height:min(525px,calc(100dvh - 123px));max-height:calc(100vh - 123px)}
+  .rk-ask-panel{height:min(525px,calc(100dvh - 108px));max-height:calc(100vh - 108px)}
 }
 @media(max-height:430px){
-  .rk-ask .rk-ask-toggle{width:68px}
+  .rk-ask .rk-ask-toggle{width:68px;height:63px}
   .rk-ask-character{width:66px}
+  .rk-ask:has(.rk-ask-panel:not([hidden])){bottom:max(12px,env(safe-area-inset-bottom))}
   .rk-ask:has(.rk-ask-panel:not([hidden])) .rk-ask-toggle{display:none}
   .rk-ask-panel{height:calc(100dvh - 24px);max-height:calc(100vh - 24px)}
 }
