@@ -9,14 +9,31 @@ class Node{
   cloneNode(){const n=new Node(this.tagName);Object.assign(n,{className:this.className,src:this.src,alt:this.alt,width:this.width,height:this.height});return n;}
   addEventListener(type,cb){this.listeners[type]=cb;}
   focus(){currentFocus=this;}
+  getBoundingClientRect(){return {left:900,right:1012,top:600,bottom:744};}
   remove(){this.parent.children=this.parent.children.filter(n=>n!==this);}
   trigger(type,event={}){this.listeners[type]?.(event);}
 }
-const doc={createElement:t=>new Node(t),querySelector:()=>null,body:new Node('body')};
+const doc={createElement:t=>new Node(t),createElementNS:(ns,t)=>{assert.equal(ns,'http://www.w3.org/2000/svg');return new Node(t);},querySelector:()=>null,body:new Node('body'),listeners:{},addEventListener(type,cb){this.listeners[type]=cb;}};
 vm.runInNewContext(fs.readFileSync('assets/ask-ranbir.js','utf8'),{document:doc});
 const root=doc.body.children[0],panel=root.children[0],toggle=root.children[1];
 assert.equal(panel.hidden,true);assert.equal(toggle.attributes['aria-expanded'],'false');
+assert.equal(toggle.children[0].tagName,'svg');
+assert.equal(toggle.children[0].attributes['aria-hidden'],'true');
+assert.equal(toggle.children[0].attributes.focusable,'false');
+assert.equal(toggle.children.length,1);assert.equal(toggle.attributes['aria-label'],'Open Ask Ranbir portfolio guide');
+assert.equal(toggle.attributes['data-near'],'false');
+doc.listeners.pointermove({pointerType:'mouse',clientX:850,clientY:580});
+assert.equal(toggle.attributes['data-near'],'true');
+doc.listeners.pointermove({pointerType:'mouse',clientX:100,clientY:100});
+assert.equal(toggle.attributes['data-near'],'false');
+doc.listeners.pointermove({pointerType:'touch',clientX:950,clientY:650});
+assert.equal(toggle.attributes['data-near'],'false');
+doc.listeners.pointermove({pointerType:'mouse',clientX:900,clientY:650});
+assert.equal(toggle.attributes['data-near'],'true');
+doc.listeners.pointerleave();
+assert.equal(toggle.attributes['data-near'],'false');
 toggle.trigger('click');assert.equal(panel.hidden,false);assert.equal(toggle.attributes['aria-expanded'],'true');
+doc.listeners.pointermove({pointerType:'mouse',clientX:900,clientY:650});assert.equal(toggle.attributes['data-near'],'false');
 const [header,log,,suggestions,form]=panel.children;const [input]=form.children;
 assert.equal(currentFocus,input);
 for(const chip of suggestions.children){chip.trigger('click');assert.equal(log.children.at(-1).className,'rk-ask-answer');assert.doesNotMatch(log.children.at(-1).children[0].textContent,/don’t have/);}
